@@ -37,11 +37,11 @@
       </div>
 
       <div class="flex items-center gap-1.5 bg-[#EFE7DC] p-1 rounded-xl">
-        <button id="tabBtnCustomer" onclick="switchMode('customer')"
+        <button id="tabBtnCustomer" type="button" onclick="switchMode('customer')"
           class="px-3 py-1.5 rounded-lg text-xs font-bold transition bg-[#3B261B] text-[#FFFDF9]">
           Pelanggan
         </button>
-        <button id="tabBtnCashier" onclick="switchMode('cashier')"
+        <button id="tabBtnCashier" type="button" onclick="switchMode('cashier')"
           class="px-3 py-1.5 rounded-lg text-xs font-bold transition text-[#5C493D] hover:text-[#2C211B]">
           Kasir
         </button>
@@ -53,7 +53,57 @@
   <div id="toastBox" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden max-w-md w-[92%]">
     <div id="toastInner" class="px-4 py-3 rounded-2xl shadow-lg text-sm font-semibold text-white flex items-center justify-between gap-3">
       <span id="toastMessage"></span>
-      <button onclick="hideToast()" class="text-xs opacity-80 hover:opacity-100">✕</button>
+      <button type="button" onclick="hideToast()" class="text-xs opacity-80 hover:opacity-100">✕</button>
+    </div>
+  </div>
+
+  <!-- Modal Input Produk & Konfirmasi Klaim Kasir -->
+  <div id="claimModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-[2px] p-4">
+    <div class="glass-card rounded-3xl max-w-md w-full p-5 space-y-4">
+      <div>
+        <span id="claimModalBadge" class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900">
+          Konfirmasi Klaim Reward
+        </span>
+        <h3 id="claimModalTitle" class="text-lg font-extrabold text-[#2C211B] mt-1.5">Reward Stempel ke-3</h3>
+        <p id="claimModalSubtitle" class="text-xs text-[#7A6659] mt-0.5">
+          Masukkan atau pilih produk yang diberikan kepada pelanggan sebelum konfirmasi.
+        </p>
+      </div>
+
+      <div class="p-3 rounded-2xl bg-[#F7F3EE] border border-[#E7DDD2] text-xs space-y-1">
+        <p><span class="text-[#7A6659]">Pelanggan:</span> <strong id="claimMemberInfo">-</strong></p>
+        <p><span class="text-[#7A6659]">Default Reward:</span> <strong id="claimDefaultReward">-</strong></p>
+      </div>
+
+      <form onsubmit="submitConfirmedClaim(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-[#5C493D] mb-1">Produk yang Dipilih / Diberikan</label>
+          <input id="claimProductInput" type="text" required
+            placeholder="Contoh: 1 Es Kopi Susu Sore atau 2 Matcha Latte"
+            class="w-full px-4 py-2.5 rounded-2xl bg-[#F7F3EE] border border-[#DFD2C3] text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#3B261B]" />
+        </div>
+
+        <!-- Opsi Cepat (bisa diedit sesuai menu Sore Cafe) -->
+        <div>
+          <p class="text-[11px] font-bold text-[#7A6659] mb-1.5">Isi Cepat (Klik untuk mengisi):</p>
+          <div id="quickProductChips" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <label id="claimResetWarning" class="hidden items-start gap-2 p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-950 font-semibold">
+          <span>⚠️ Grand Reward ke-10 akan mereset stempel kembali ke <strong>0/10</strong> dan menambah <strong>Total Siklus (+1)</strong>.</span>
+        </label>
+
+        <div class="flex gap-2 pt-2">
+          <button type="button" onclick="closeClaimModal()"
+            class="flex-1 py-2.5 rounded-2xl bg-[#EFE7DC] hover:bg-[#E3D7C7] text-[#3B261B] text-xs font-bold transition">
+            Batal
+          </button>
+          <button type="submit" id="btnConfirmClaim"
+            class="flex-1 py-2.5 rounded-2xl bg-[#3B261B] hover:bg-[#291911] text-[#FFFDF9] text-xs font-bold transition">
+            Konfirmasi Klaim
+          </button>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -64,11 +114,11 @@
 
       <!-- Sub-nav Pelanggan: Cek Kartu vs Daftar Baru -->
       <div class="grid grid-cols-2 gap-2 bg-[#EFE7DC] p-1.5 rounded-2xl">
-        <button id="subTabCheck" onclick="switchCustomerSubTab('check')"
+        <button id="subTabCheck" type="button" onclick="switchCustomerSubTab('check')"
           class="py-2 rounded-xl text-xs font-bold bg-[#FFFDF9] text-[#2C211B] shadow-sm transition">
           Cek Kartu Stempel
         </button>
-        <button id="subTabRegister" onclick="switchCustomerSubTab('register')"
+        <button id="subTabRegister" type="button" onclick="switchCustomerSubTab('register')"
           class="py-2 rounded-xl text-xs font-bold text-[#6E5A4D] hover:text-[#2C211B] transition">
           Daftar Member Baru
         </button>
@@ -211,7 +261,7 @@
       <div id="cashierWorkspace" class="space-y-5 hidden">
         <div class="flex items-center justify-between bg-[#EFE7DC] px-4 py-2.5 rounded-2xl text-xs">
           <span class="font-bold text-[#3B261B]">● Mode Kasir Aktif</span>
-          <button onclick="handleCashierLogout()" class="font-bold text-rose-700 hover:underline">Keluar</button>
+          <button type="button" onclick="handleCashierLogout()" class="font-bold text-rose-700 hover:underline">Keluar</button>
         </div>
 
         <!-- Cari Nomor WA Pelanggan -->
@@ -246,7 +296,7 @@
           <div id="cDailyStatusBox" class="p-3 rounded-2xl text-xs font-bold"></div>
 
           <!-- Tombol +1 Stempel -->
-          <button id="btnAddStamp" onclick="handleAddStamp()"
+          <button id="btnAddStamp" type="button" onclick="handleAddStamp()"
             class="w-full py-3.5 rounded-2xl bg-emerald-800 hover:bg-emerald-900 disabled:bg-stone-300 disabled:text-stone-500 text-white text-sm font-extrabold transition">
             + Beri 1 Stempel (1 Transaksi / Hari)
           </button>
@@ -261,8 +311,8 @@
                 <p id="cLabelR3" class="text-[#7A6659]">-</p>
                 <p id="cStatusR3" class="font-bold mt-0.5">-</p>
               </div>
-              <button id="btnClaimR3" onclick="handleClaimReward(3)"
-                class="px-3.5 py-2 rounded-xl bg-[#3B261B] disabled:bg-stone-300 disabled:text-stone-500 text-white font-bold shrink-0">
+              <button id="btnClaimR3" type="button" onclick="openClaimModal(3)"
+                class="px-3.5 py-2 rounded-xl bg-[#3B261B] hover:bg-[#291911] disabled:bg-stone-300 disabled:text-stone-500 text-white font-bold shrink-0">
                 Klaim
               </button>
             </div>
@@ -273,8 +323,8 @@
                 <p id="cLabelR5" class="text-[#7A6659]">-</p>
                 <p id="cStatusR5" class="font-bold mt-0.5">-</p>
               </div>
-              <button id="btnClaimR5" onclick="handleClaimReward(5)"
-                class="px-3.5 py-2 rounded-xl bg-[#3B261B] disabled:bg-stone-300 disabled:text-stone-500 text-white font-bold shrink-0">
+              <button id="btnClaimR5" type="button" onclick="openClaimModal(5)"
+                class="px-3.5 py-2 rounded-xl bg-[#3B261B] hover:bg-[#291911] disabled:bg-stone-300 disabled:text-stone-500 text-white font-bold shrink-0">
                 Klaim
               </button>
             </div>
@@ -285,8 +335,8 @@
                 <p id="cLabelR10" class="text-amber-900">-</p>
                 <p id="cStatusR10" class="font-bold mt-0.5">-</p>
               </div>
-              <button id="btnClaimR10" onclick="handleClaimReward(10)"
-                class="px-3.5 py-2 rounded-xl bg-amber-700 disabled:bg-stone-300 disabled:text-stone-500 text-white font-bold shrink-0">
+              <button id="btnClaimR10" type="button" onclick="openClaimModal(10)"
+                class="px-3.5 py-2 rounded-xl bg-amber-700 hover:bg-amber-800 disabled:bg-stone-300 disabled:text-stone-500 text-white font-bold shrink-0">
                 Klaim &amp; Reset
               </button>
             </div>
@@ -312,7 +362,7 @@
             </select>
             <label class="flex items-center gap-2 text-xs font-semibold text-[#5C493D] pt-1">
               <input id="cRegInitialStamp" type="checkbox" checked class="rounded accent-[#3B261B]" />
-              Langsung beri +1 stempel untuk transaksi hari ini
+              <span>Langsung beri +1 stempel untuk transaksi hari ini</span>
             </label>
             <button type="submit" id="btnCashierRegister"
               class="w-full py-3 rounded-2xl bg-[#3B261B] hover:bg-[#291911] text-[#FFFDF9] text-sm font-bold transition">
@@ -328,8 +378,16 @@
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbzvcGRjyjjKXxHEbZ2Jk-mFORUh9JBGzb3ys6USRsf82He2AogW1TL5luhywGsTIHbr/exec';
 
+    // Daftar saran cepat produk saat klaim (bisa kamu sesuaikan dengan menu Sore Cafe)
+    const QUICK_CLAIM_PRODUCTS = {
+      3: ['Es Kopi Susu Sore', 'Americano', 'Es Teh Sore'],
+      5: ['Croissant', 'Snack Pilihan', 'Es Kopi Susu Sore'],
+      10: ['2x Es Kopi Susu Sore', '1 Kopi + 1 Croissant', '2 Produk Pilihan Bebas']
+    };
+
     let verifiedCashierPin = '';
     let activeCashierMember = null;
+    let pendingClaimTier = null;
     let currentRewards = {
       r3: '1 Produk Pilihan Cafe',
       r5: '1 Produk Pilihan Cafe',
@@ -535,7 +593,6 @@
           document.getElementById('cashierWorkspace').classList.remove('hidden');
           document.getElementById('cashierPinInput').value = '';
 
-          // Ambil info reward terbaru dari sheet
           const cfgRes = await fetch(`${API_URL}?action=get_config`);
           const cfgData = await cfgRes.json();
           if (cfgData.status === 'success' && cfgData.rewards) {
@@ -555,6 +612,7 @@
     function handleCashierLogout() {
       verifiedCashierPin = '';
       activeCashierMember = null;
+      closeClaimModal();
       document.getElementById('cashierWorkspace').classList.add('hidden');
       document.getElementById('cashierMemberPanel').classList.add('hidden');
       document.getElementById('cashierLoginBox').classList.remove('hidden');
@@ -656,8 +714,70 @@
       }
     }
 
-    async function handleClaimReward(tier) {
-      if (!activeCashierMember || !verifiedCashierPin) return;
+    function openClaimModal(tier) {
+      if (!activeCashierMember) return;
+      pendingClaimTier = tier;
+
+      const defaultReward = tier === 3 ? currentRewards.r3 : (tier === 5 ? currentRewards.r5 : currentRewards.r10);
+      document.getElementById('claimModalTitle').textContent =
+        tier === 10 ? 'Konfirmasi Grand Reward Stempel ke-10' : `Konfirmasi Reward Stempel ke-${tier}`;
+      document.getElementById('claimMemberInfo').textContent =
+        `${activeCashierMember.nama} (+${activeCashierMember.wa})`;
+      document.getElementById('claimDefaultReward').textContent = defaultReward;
+
+      const input = document.getElementById('claimProductInput');
+      input.value = tier === 10 ? '' : defaultReward;
+
+      const warnBox = document.getElementById('claimResetWarning');
+      if (tier === 10) {
+        warnBox.classList.remove('hidden');
+        warnBox.classList.add('flex');
+      } else {
+        warnBox.classList.add('hidden');
+        warnBox.classList.remove('flex');
+      }
+
+      const chipsContainer = document.getElementById('quickProductChips');
+      chipsContainer.innerHTML = '';
+      const suggestions = QUICK_CLAIM_PRODUCTS[tier] || [defaultReward];
+      suggestions.forEach((item) => {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.textContent = item;
+        chip.className = 'px-2.5 py-1 rounded-full bg-[#EFE7DC] hover:bg-[#E1D4C3] text-[#3B261B] text-[11px] font-semibold transition';
+        chip.onclick = () => {
+          input.value = item;
+          input.focus();
+        };
+        chipsContainer.appendChild(chip);
+      });
+
+      const modal = document.getElementById('claimModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => input.focus(), 50);
+    }
+
+    function closeClaimModal() {
+      pendingClaimTier = null;
+      const modal = document.getElementById('claimModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    async function submitConfirmedClaim(e) {
+      e.preventDefault();
+      if (!activeCashierMember || !verifiedCashierPin || !pendingClaimTier) return;
+
+      const produkDipilih = document.getElementById('claimProductInput').value.trim();
+      if (!produkDipilih) {
+        showToast('Silakan isi produk yang dipilih dulu.', 'error');
+        return;
+      }
+
+      const btn = document.getElementById('btnConfirmClaim');
+      btn.disabled = true;
+      btn.textContent = 'Memproses...';
 
       try {
         const res = await fetch(API_URL, {
@@ -666,7 +786,8 @@
             action: 'claim_reward',
             pin: verifiedCashierPin,
             wa: activeCashierMember.wa,
-            tier
+            tier: pendingClaimTier,
+            produk_klaim: produkDipilih
           })
         });
         const data = await res.json();
@@ -676,9 +797,13 @@
         }
         activeCashierMember = { ...activeCashierMember, ...data.member };
         renderCashierMemberPanel(activeCashierMember);
-        showToast(data.message || 'Reward berhasil diklaim!');
+        closeClaimModal();
+        showToast((data.message || 'Reward berhasil diklaim!') + ` (${produkDipilih})`);
       } catch (err) {
         showToast('Gagal memproses klaim reward.', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Konfirmasi Klaim';
       }
     }
   </script>
