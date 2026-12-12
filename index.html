@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sore Cafe & Space — Digital Loyalty Card</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #F7F3EE;
+      color: #2C211B;
+    }
+    .glass-card {
+      background: #FFFDF9;
+      border: 1px solid #E7DDD2;
+      box-shadow: 0 10px 30px -10px rgba(58, 39, 26, 0.08);
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-amber-200 selection:text-stone-900">
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-30 bg-[#FFFDF9]/90 backdrop-blur border-b border-[#E7DDD2]">
+    <div class="max-w-xl mx-auto px-4 py-3.5 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-[#3B261B] text-[#F7F3EE] flex items-center justify-center font-extrabold text-lg shadow-sm">
+          S
+        </div>
+        <div>
+          <h1 class="font-extrabold text-base leading-tight text-[#2C211B]">Sore Cafe &amp; Space</h1>
+          <p class="text-xs text-[#7A6659]">Neighborhood Loyalty Card</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 bg-[#EFE7DC] p-1 rounded-xl">
+        <button id="tabBtnCustomer" onclick="switchMode('customer')"
+          class="px-3 py-1.5 rounded-lg text-xs font-bold transition bg-[#3B261B] text-[#FFFDF9]">
+          Pelanggan
+        </button>
+        <button id="tabBtnCashier" onclick="switchMode('cashier')"
+          class="px-3 py-1.5 rounded-lg text-xs font-bold transition text-[#5C493D] hover:text-[#2C211B]">
+          Kasir
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Global Alert Toast -->
+  <div id="toastBox" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden max-w-md w-[92%]">
+    <div id="toastInner" class="px-4 py-3 rounded-2xl shadow-lg text-sm font-semibold text-white flex items-center justify-between gap-3">
+      <span id="toastMessage"></span>
+      <button onclick="hideToast()" class="text-xs opacity-80 hover:opacity-100">✕</button>
+    </div>
+  </div>
+
+  <main class="max-w-xl mx-auto px-4 py-6 space-y-6">
+
+    <!-- ==================== MODE PELANGGAN ==================== -->
+    <section id="customerSection" class="space-y-5">
+
+      <!-- Sub-nav Pelanggan: Cek Kartu vs Daftar Baru -->
+      <div class="grid grid-cols-2 gap-2 bg-[#EFE7DC] p-1.5 rounded-2xl">
+        <button id="subTabCheck" onclick="switchCustomerSubTab('check')"
+          class="py-2 rounded-xl text-xs font-bold bg-[#FFFDF9] text-[#2C211B] shadow-sm transition">
+          Cek Kartu Stempel
+        </button>
+        <button id="subTabRegister" onclick="switchCustomerSubTab('register')"
+          class="py-2 rounded-xl text-xs font-bold text-[#6E5A4D] hover:text-[#2C211B] transition">
+          Daftar Member Baru
+        </button>
+      </div>
+
+      <!-- Form Cek Kartu -->
+      <div id="checkCardPanel" class="glass-card rounded-3xl p-5 space-y-4">
+        <div>
+          <h2 class="text-lg font-extrabold text-[#2C211B]">Lihat Stempel Kamu</h2>
+          <p class="text-xs text-[#7A6659] mt-0.5">Masukkan nomor WhatsApp yang terdaftar di Sore Cafe &amp; Space.</p>
+        </div>
+
+        <form onsubmit="handleCustomerCheck(event)" class="flex gap-2">
+          <input id="customerWaInput" type="tel" required placeholder="Contoh: 081234567890"
+            class="flex-1 px-4 py-3 rounded-2xl bg-[#F7F3EE] border border-[#DFD2C3] text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#3B261B]" />
+          <button type="submit" id="btnCheckWa"
+            class="px-5 py-3 rounded-2xl bg-[#3B261B] hover:bg-[#291911] text-[#FFFDF9] text-sm font-bold transition shrink-0">
+            Cek
+          </button>
+        </form>
+      </div>
+
+      <!-- Form Registrasi Mandiri -->
+      <div id="registerPanel" class="glass-card rounded-3xl p-5 space-y-4 hidden">
+        <div>
+          <h2 class="text-lg font-extrabold text-[#2C211B]">Registrasi Member Baru</h2>
+          <p class="text-xs text-[#7A6659] mt-0.5">Daftar sekali saja, selanjutnya cukup sebutkan nomor WA ke kasir.</p>
+        </div>
+
+        <form onsubmit="handleRegister(event, false)" class="space-y-3.5">
+          <div>
+            <label class="block text-xs font-bold text-[#5C493D] mb-1">Nama Panggilan</label>
+            <input id="regName" type="text" required placeholder="Contoh: Raka"
+              class="w-full px-4 py-2.5 rounded-2xl bg-[#F7F3EE] border border-[#DFD2C3] text-sm focus:outline-none focus:ring-2 focus:ring-[#3B261B]" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-[#5C493D] mb-1">Nomor WhatsApp</label>
+            <input id="regWa" type="tel" required placeholder="Contoh: 081234567890"
+              class="w-full px-4 py-2.5 rounded-2xl bg-[#F7F3EE] border border-[#DFD2C3] text-sm focus:outline-none focus:ring-2 focus:ring-[#3B261B]" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-[#5C493D] mb-1">Domisili</label>
+            <select id="regDomisili"
+              class="w-full px-4 py-2.5 rounded-2xl bg-[#F7F3EE] border border-[#DFD2C3] text-sm focus:outline-none focus:ring-2 focus:ring-[#3B261B]">
+              <option value="Warga Perumahan">Warga Perumahan</option>
+              <option value="Umum">Umum</option>
+            </select>
+          </div>
+
+          <button type="submit" id="btnRegister"
+            class="w-full py-3 rounded-2xl bg-[#3B261B] hover:bg-[#291911] text-[#FFFDF9] text-sm font-bold transition">
+            Daftar Sekarang
+          </button>
+        </form>
+      </div>
+
+      <!-- Kartu Stempel Pelanggan -->
+      <div id="memberCardDisplay" class="glass-card rounded-3xl p-5 space-y-5 hidden">
+        <div class="flex items-start justify-between gap-3 border-b border-[#EFE7DC] pb-4">
+          <div>
+            <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#EFE7DC] text-[#5C493D]" id="cardDomisili">
+              Warga Perumahan
+            </span>
+            <h3 id="cardName" class="text-xl font-extrabold text-[#2C211B] mt-1.5">-</h3>
+            <p id="cardWa" class="text-xs text-[#7A6659] font-medium">-</p>
+          </div>
+          <div class="text-right">
+            <p class="text-[11px] text-[#7A6659] font-semibold">Siklus Selesai</p>
+            <p id="cardCycles" class="text-lg font-extrabold text-[#3B261B]">0x</p>
+          </div>
+        </div>
+
+        <!-- Progres 10 Stempel -->
+        <div>
+          <div class="flex items-center justify-between text-xs font-bold mb-2.5">
+            <span class="text-[#5C493D]">Progres Stempel Siklus Ini</span>
+            <span id="cardStampCounter" class="text-[#3B261B]">0 / 10 Stempel</span>
+          </div>
+          <div id="stampGrid" class="grid grid-cols-5 gap-2.5"></div>
+        </div>
+
+        <!-- Info Milestone Reward -->
+        <div class="space-y-2 pt-1">
+          <p class="text-xs font-bold text-[#5C493D]">Milestone Hadiah</p>
+
+          <div class="flex items-center justify-between p-3 rounded-2xl bg-[#F7F3EE] border border-[#E7DDD2] text-xs">
+            <div>
+              <span class="font-extrabold text-[#2C211B]">Stempel ke-3:</span>
+              <span id="labelReward3" class="text-[#5C493D]">1 Produk Pilihan Cafe</span>
+            </div>
+            <span id="badgeReward3" class="px-2.5 py-1 rounded-full font-bold text-[11px] bg-stone-200 text-stone-700">Belum</span>
+          </div>
+
+          <div class="flex items-center justify-between p-3 rounded-2xl bg-[#F7F3EE] border border-[#E7DDD2] text-xs">
+            <div>
+              <span class="font-extrabold text-[#2C211B]">Stempel ke-5:</span>
+              <span id="labelReward5" class="text-[#5C493D]">1 Produk Pilihan Cafe</span>
+            </div>
+            <span id="badgeReward5" class="px-2.5 py-1 rounded-full font-bold text-[11px] bg-stone-200 text-stone-700">Belum</span>
+          </div>
+
+          <div class="flex items-center justify-between p-3 rounded-2xl bg-amber-50/80 border border-amber-200 text-xs">
+            <div>
+              <span class="font-extrabold text-amber-950">Stempel ke-10 (Grand):</span>
+              <span id="labelReward10" class="text-amber-900">2 Produk Bebas Pilih</span>
+            </div>
+            <span id="badgeReward10" class="px-2.5 py-1 rounded-full font-bold text-[11px] bg-amber-200 text-amber-950">Belum</span>
+          </div>
+        </div>
+
+        <p class="text-[11px] text-[#7A6659] text-center">
+          Aturan: Maksimal 1 stempel per transaksi &amp; 1x per hari. Setelah stempel ke-10 diklaim, kartu kembali ke 0.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== MODE KASIR ==================== -->
+    <section id="cashierSection" class="space-y-5 hidden">
+
+      <!-- Login PIN Kasir -->
+      <div id="cashierLoginBox" class="glass-card rounded-3xl p-5 space-y-4">
+        <div>
+          <h2 class="text-lg font-extrabold text-[#2C211B]">Panel Kasir</h2>
+          <p class="text-xs text-[#7A6659] mt-0.5">Masukkan PIN kasir untuk mencari member, memberi stempel, dan memproses klaim hadiah.</p>
+        </div>
+
+        <form onsubmit="handleCashierLogin(event)" class="flex gap-2">
+          <input id="cashierPinInput" type="password" inputmode="numeric" required placeholder="Masukkan PIN Kasir"
+            class="flex-1 px-4 py-3 rounded-2xl bg-[#F7F3EE] border border-[#DFD2C3] text-sm font-bold tracking-widest focus:outline-none focus:ring-2 focus:ring-[#3B261B]" />
+          <button type="submit" id="btnCashierLogin"
+            class="px-5 py-3 rounded-2xl bg-[#3B261B] hover:bg-[#291911] text-[#FFFDF9] text-sm font-bold transition">
+            Masuk
+          </button>
+        </form>
+      </div>
+
+      <!-- Workspace Kasir (Setelah PIN Valid) -->
+      <div id="cashierWorkspace" class="space-y-5 hidden">
+        <div class="flex items-center justify-between bg-[#EFE7DC] px-4 py-2.5 rounded-2xl text-xs">
+          <span class="font-bold text-[#3B261B]">● Mode Kasir Aktif</span>
+          <button onclick="handleCashierLogout()" class="font-bold text-rose-700 hover:underline">Keluar</button>
+        </div>
+
+        <!-- Cari Nomor WA Pelanggan -->
+        <div class="glass-card rounded-3xl p-5 space-y-3.5">
+          <h3 class="font-extrabold text-base text-[#2C211B]">Cari Member via Nomor WA</h3>
+          <form onsubmit="handleCashierSearch(event)" class="flex gap-2">
+            <input id="cashierSearchWa" type="tel" required placeholder="Ketik nomor WA pelanggan..."
+              class="flex-1 px-4 py-2.5 rounded-2xl bg-[#F7F3EE] border border-[#DFD2C3] text-sm focus:outline-none focus:ring-2 focus:ring-[#3B261B]" />
+            <button type="submit" id="btnCashierSearch"
+              class="px-5 py-2.5 rounded-2xl bg-[#3B261B] hover:bg-[#291911] text-[#FFFDF9] text-sm font-bold transition">
+              Cari
+            </button>
+          </form>
+        </div>
+
+        <!-- Hasil Pencarian & Aksi Kasir -->
+        <div id="cashierMemberPanel" class="glass-card rounded-3xl p-5 space-y-4 hidden">
+          <div class="flex items-start justify-between gap-2 border-b border-[#EFE7DC] pb-3">
+            <div>
+              <h4 id="cMemberName" class="text-lg font-extrabold text-[#2C211B]">-</h4>
+              <p id="cMemberWa" class="text-xs text-[#7A6659]">-</p>
+              <span id="cMemberDomisili" class="inline-block mt-1 text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#EFE7DC] text-[#5C493D]">-</span>
+            </div>
+            <div class="text-right">
+              <span class="text-[11px] text-[#7A6659] block">Stempel Saat Ini</span>
+              <span id="cMemberStamp" class="text-2xl font-extrabold text-[#3B261B]">0/10</span>
+              <span class="text-[11px] text-[#7A6659] block">Siklus: <strong id="cMemberCycles">0</strong></span>
+            </div>
+          </div>
+
+          <!-- Status Harian -->
+          <div id="cDailyStatusBox" class="p-3 rounded-2xl text-xs font-bold"></div>
+
+          <!-- Tombol +1 Stempel -->
+          <button id="btnAddStamp" onclick="handleAddStamp()"
+            class="w-full py-3.5 rounded-2xl bg-emerald-800 hover:bg-emerald-900 disabled:bg-stone-300 disabled:text-stone-500 text-white text-sm font-extrabold transition">
+            + Beri 1 Stempel (1 Transaksi / Hari)
+          </button>
+
+          <!-- Kontrol Klaim Reward -->
+          <div class="space-y-2.5 pt-2 border-t border-[#EFE7DC]">
+            <p class="text-xs font-bold text-[#5C493D]">Kontrol Klaim Reward</p>
+
+            <div class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-[#F7F3EE] text-xs">
+              <div>
+                <p class="font-bold text-[#2C211B]">Reward Stempel ke-3</p>
+                <p id="cLabelR3" class="text-[#7A6659]">-</p>
+                <p id="cStatusR3" class="font-bold mt-0.5">-</p>
+              </div>
+              <button id="btnClaimR3" onclick="handleClaimReward(3)"
+                class="px-3.5 py-2 rounded-xl bg-[#3B261B] disabled:bg-stone-300 disabled:text-stone-500 text-white font-bold shrink-0">
+                Klaim
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-[#F7F3EE] text-xs">
+              <div>
+                <p class="font-bold text-[#2C211B]">Reward Stempel ke-5</p>
+                <p id="cLabelR5" class="text-[#7A6659]">-</p>
+                <p id="cStatusR5" class="font-bold mt-0.5">-</p>
+              </div>
+              <button id="btnClaimR5" onclick="handleClaimReward(5)"
+                class="px-3.5 py-2 rounded-xl bg-[#3B261B] disabled:bg-stone-300 disabled:text-stone-500 text-white font-bold shrink-0">
+                Klaim
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-amber-50 border border-amber-200 text-xs">
+              <div>
+                <p class="font-bold text-amber-950">Grand Reward Stempel ke-10</p>
+                <p id="cLabelR10" class="text-amber-900">-</p>
+                <p id="cStatusR10" class="font-bold mt-0.5">-</p>
+              </div>
+              <button id="btnClaimR10" onclick="handleClaimReward(10)"
+                class="px-3.5 py-2 rounded-xl bg-amber-700 disabled:bg-stone-300 disabled:text-stone-500 text-white font-bold shrink-0">
+                Klaim &amp; Reset
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form Daftarkan Pelanggan Baru oleh Kasir -->
+        <div class="glass-card rounded-3xl p-5 space-y-3.5">
+          <div>
+            <h3 class="font-extrabold text-base text-[#2C211B]">Daftarkan Member Baru (Di Kasir)</h3>
+            <p class="text-xs text-[#7A6659]">Jika pelanggan belum terdaftar saat transaksi, kasir bisa langsung mendaftarkannya.</p>
+          </div>
+
+          <form onsubmit="handleRegister(event, true)" class="space-y-3">
+            <input id="cRegName" type="text" required placeholder="Nama Panggilan Pelanggan"
+              class="w-full px-4 py-2.5 rounded-2xl bg-[#F7F3EE] border border-[#DFD2C3] text-sm focus:outline-none focus:ring-2 focus:ring-[#3B261B]" />
+            <input id="cRegWa" type="tel" required placeholder="Nomor WhatsApp (misal: 0812...)"
+              class="w-full px-4 py-2.5 rounded-2xl bg-[#F7F3EE] border border-[#DFD2C3] text-sm focus:outline-none focus:ring-2 focus:ring-[#3B261B]" />
+            <select id="cRegDomisili"
+              class="w-full px-4 py-2.5 rounded-2xl bg-[#F7F3EE] border border-[#DFD2C3] text-sm focus:outline-none focus:ring-2 focus:ring-[#3B261B]">
+              <option value="Warga Perumahan">Warga Perumahan</option>
+              <option value="Umum">Umum</option>
+            </select>
+            <label class="flex items-center gap-2 text-xs font-semibold text-[#5C493D] pt-1">
+              <input id="cRegInitialStamp" type="checkbox" checked class="rounded accent-[#3B261B]" />
+              Langsung beri +1 stempel untuk transaksi hari ini
+            </label>
+            <button type="submit" id="btnCashierRegister"
+              class="w-full py-3 rounded-2xl bg-[#3B261B] hover:bg-[#291911] text-[#FFFDF9] text-sm font-bold transition">
+              Simpan Member Baru
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const API_URL = 'https://script.google.com/macros/s/AKfycbzvcGRjyjjKXxHEbZ2Jk-mFORUh9JBGzb3ys6USRsf82He2AogW1TL5luhywGsTIHbr/exec';
+
+    let verifiedCashierPin = '';
+    let activeCashierMember = null;
+    let currentRewards = {
+      r3: '1 Produk Pilihan Cafe',
+      r5: '1 Produk Pilihan Cafe',
+      r10: '2 Produk Bebas Pilih'
+    };
+
+    function showToast(message, type = 'success') {
+      const box = document.getElementById('toastBox');
+      const inner = document.getElementById('toastInner');
+      const msg = document.getElementById('toastMessage');
+
+      msg.textContent = message;
+      inner.className = 'px-4 py-3 rounded-2xl shadow-lg text-sm font-semibold text-white flex items-center justify-between gap-3 ' +
+        (type === 'error' ? 'bg-rose-700' : 'bg-[#2C211B]');
+      box.classList.remove('hidden');
+
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(hideToast, 3800);
+    }
+
+    function hideToast() {
+      document.getElementById('toastBox').classList.add('hidden');
+    }
+
+    function switchMode(mode) {
+      const custSec = document.getElementById('customerSection');
+      const cashSec = document.getElementById('cashierSection');
+      const btnCust = document.getElementById('tabBtnCustomer');
+      const btnCash = document.getElementById('tabBtnCashier');
+
+      if (mode === 'customer') {
+        custSec.classList.remove('hidden');
+        cashSec.classList.add('hidden');
+        btnCust.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition bg-[#3B261B] text-[#FFFDF9]';
+        btnCash.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition text-[#5C493D] hover:text-[#2C211B]';
+      } else {
+        custSec.classList.add('hidden');
+        cashSec.classList.remove('hidden');
+        btnCash.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition bg-[#3B261B] text-[#FFFDF9]';
+        btnCust.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition text-[#5C493D] hover:text-[#2C211B]';
+      }
+    }
+
+    function switchCustomerSubTab(sub) {
+      const checkPanel = document.getElementById('checkCardPanel');
+      const regPanel = document.getElementById('registerPanel');
+      const btnCheck = document.getElementById('subTabCheck');
+      const btnReg = document.getElementById('subTabRegister');
+
+      if (sub === 'check') {
+        checkPanel.classList.remove('hidden');
+        regPanel.classList.add('hidden');
+        btnCheck.className = 'py-2 rounded-xl text-xs font-bold bg-[#FFFDF9] text-[#2C211B] shadow-sm transition';
+        btnReg.className = 'py-2 rounded-xl text-xs font-bold text-[#6E5A4D] hover:text-[#2C211B] transition';
+      } else {
+        checkPanel.classList.add('hidden');
+        regPanel.classList.remove('hidden');
+        btnReg.className = 'py-2 rounded-xl text-xs font-bold bg-[#FFFDF9] text-[#2C211B] shadow-sm transition';
+        btnCheck.className = 'py-2 rounded-xl text-xs font-bold text-[#6E5A4D] hover:text-[#2C211B] transition';
+      }
+    }
+
+    function getRewardBadgeStyle(status) {
+      if (status === 'Siap Klaim') return 'bg-emerald-100 text-emerald-800';
+      if (status === 'Sudah Diklaim') return 'bg-stone-200 text-stone-500 line-through';
+      return 'bg-[#EFE7DC] text-[#6E5A4D]';
+    }
+
+    function renderStampGrid(count) {
+      const grid = document.getElementById('stampGrid');
+      grid.innerHTML = '';
+      for (let i = 1; i <= 10; i++) {
+        const filled = i <= count;
+        const isMilestone = i === 3 || i === 5 || i === 10;
+        const tile = document.createElement('div');
+        tile.className = [
+          'h-12 rounded-2xl flex flex-col items-center justify-center text-xs font-extrabold border transition',
+          filled
+            ? 'bg-[#3B261B] text-[#FFFDF9] border-[#3B261B] shadow-sm'
+            : (isMilestone ? 'bg-amber-50/70 text-amber-900 border-amber-300 border-dashed' : 'bg-[#F7F3EE] text-[#8C7769] border-[#DFD2C3]')
+        ].join(' ');
+        tile.innerHTML = `<span>${filled ? '✓' : i}</span>${isMilestone ? `<span class="text-[9px] font-bold opacity-80">R${i}</span>` : ''}`;
+        grid.appendChild(tile);
+      }
+    }
+
+    function renderCustomerCard(member, rewards) {
+      if (rewards) currentRewards = rewards;
+      document.getElementById('memberCardDisplay').classList.remove('hidden');
+      document.getElementById('cardName').textContent = member.nama;
+      document.getElementById('cardWa').textContent = '+' + member.wa;
+      document.getElementById('cardDomisili').textContent = member.domisili || 'Member';
+      document.getElementById('cardCycles').textContent = (member.total_siklus || 0) + 'x';
+      document.getElementById('cardStampCounter').textContent = `${member.stempel} / 10 Stempel`;
+
+      renderStampGrid(Number(member.stempel) || 0);
+
+      document.getElementById('labelReward3').textContent = currentRewards.r3;
+      document.getElementById('labelReward5').textContent = currentRewards.r5;
+      document.getElementById('labelReward10').textContent = currentRewards.r10;
+
+      const b3 = document.getElementById('badgeReward3');
+      b3.textContent = member.reward_3;
+      b3.className = 'px-2.5 py-1 rounded-full font-bold text-[11px] ' + getRewardBadgeStyle(member.reward_3);
+
+      const b5 = document.getElementById('badgeReward5');
+      b5.textContent = member.reward_5;
+      b5.className = 'px-2.5 py-1 rounded-full font-bold text-[11px] ' + getRewardBadgeStyle(member.reward_5);
+
+      const b10 = document.getElementById('badgeReward10');
+      b10.textContent = member.reward_10;
+      b10.className = 'px-2.5 py-1 rounded-full font-bold text-[11px] ' + getRewardBadgeStyle(member.reward_10);
+    }
+
+    async function handleCustomerCheck(e) {
+      e.preventDefault();
+      const wa = document.getElementById('customerWaInput').value.trim();
+      const btn = document.getElementById('btnCheckWa');
+      btn.disabled = true;
+      btn.textContent = '...';
+
+      try {
+        const res = await fetch(`${API_URL}?action=check_member&wa=${encodeURIComponent(wa)}`);
+        const data = await res.json();
+        if (data.status !== 'success') {
+          showToast(data.message || 'Gagal memeriksa data.', 'error');
+          return;
+        }
+        if (!data.found) {
+          document.getElementById('memberCardDisplay').classList.add('hidden');
+          showToast('Nomor WA belum terdaftar. Silakan daftar member baru dulu.', 'error');
+          return;
+        }
+        renderCustomerCard(data.member, data.rewards);
+      } catch (err) {
+        showToast('Terjadi kesalahan koneksi ke server.', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Cek';
+      }
+    }
+
+    async function handleRegister(e, fromCashier) {
+      e.preventDefault();
+      const nama = document.getElementById(fromCashier ? 'cRegName' : 'regName').value.trim();
+      const wa = document.getElementById(fromCashier ? 'cRegWa' : 'regWa').value.trim();
+      const domisili = document.getElementById(fromCashier ? 'cRegDomisili' : 'regDomisili').value;
+      const initialStamp = fromCashier ? document.getElementById('cRegInitialStamp').checked : false;
+
+      const btn = document.getElementById(fromCashier ? 'btnCashierRegister' : 'btnRegister');
+      btn.disabled = true;
+
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          body: JSON.stringify({
+            action: 'register',
+            nama,
+            wa,
+            domisili,
+            initial_stamp: initialStamp
+          })
+        });
+        const data = await res.json();
+        if (data.status !== 'success') {
+          showToast(data.message || 'Registrasi gagal.', 'error');
+          return;
+        }
+
+        showToast(data.message || 'Member berhasil didaftarkan!');
+        e.target.reset();
+
+        if (fromCashier) {
+          activeCashierMember = data.member;
+          renderCashierMemberPanel(data.member);
+        } else {
+          switchCustomerSubTab('check');
+          document.getElementById('customerWaInput').value = wa;
+          renderCustomerCard(data.member, currentRewards);
+        }
+      } catch (err) {
+        showToast('Gagal mengirim data registrasi.', 'error');
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function handleCashierLogin(e) {
+      e.preventDefault();
+      const pin = document.getElementById('cashierPinInput').value.trim();
+      const btn = document.getElementById('btnCashierLogin');
+      btn.disabled = true;
+
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          body: JSON.stringify({ action: 'verify_pin', pin })
+        });
+        const data = await res.json();
+        if (data.status === 'success' && data.valid) {
+          verifiedCashierPin = pin;
+          document.getElementById('cashierLoginBox').classList.add('hidden');
+          document.getElementById('cashierWorkspace').classList.remove('hidden');
+          document.getElementById('cashierPinInput').value = '';
+
+          // Ambil info reward terbaru dari sheet
+          const cfgRes = await fetch(`${API_URL}?action=get_config`);
+          const cfgData = await cfgRes.json();
+          if (cfgData.status === 'success' && cfgData.rewards) {
+            currentRewards = cfgData.rewards;
+          }
+          showToast('PIN Kasir terverifikasi.');
+        } else {
+          showToast(data.message || 'PIN Kasir salah.', 'error');
+        }
+      } catch (err) {
+        showToast('Gagal memverifikasi PIN.', 'error');
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function handleCashierLogout() {
+      verifiedCashierPin = '';
+      activeCashierMember = null;
+      document.getElementById('cashierWorkspace').classList.add('hidden');
+      document.getElementById('cashierMemberPanel').classList.add('hidden');
+      document.getElementById('cashierLoginBox').classList.remove('hidden');
+    }
+
+    async function handleCashierSearch(e) {
+      e.preventDefault();
+      const wa = document.getElementById('cashierSearchWa').value.trim();
+      const btn = document.getElementById('btnCashierSearch');
+      btn.disabled = true;
+
+      try {
+        const res = await fetch(`${API_URL}?action=check_member&wa=${encodeURIComponent(wa)}`);
+        const data = await res.json();
+        if (data.status !== 'success') {
+          showToast(data.message || 'Gagal mencari member.', 'error');
+          return;
+        }
+        if (!data.found) {
+          activeCashierMember = null;
+          document.getElementById('cashierMemberPanel').classList.add('hidden');
+          showToast('Nomor WA belum terdaftar. Silakan daftarkan di form bawah.', 'error');
+          return;
+        }
+        if (data.rewards) currentRewards = data.rewards;
+        activeCashierMember = data.member;
+        renderCashierMemberPanel(data.member);
+      } catch (err) {
+        showToast('Terjadi kesalahan saat mencari member.', 'error');
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function renderCashierMemberPanel(m) {
+      document.getElementById('cashierMemberPanel').classList.remove('hidden');
+      document.getElementById('cMemberName').textContent = m.nama;
+      document.getElementById('cMemberWa').textContent = '+' + m.wa;
+      document.getElementById('cMemberDomisili').textContent = m.domisili || 'Member';
+      document.getElementById('cMemberStamp').textContent = `${m.stempel}/10`;
+      document.getElementById('cMemberCycles').textContent = m.total_siklus || 0;
+
+      const dailyBox = document.getElementById('cDailyStatusBox');
+      const btnAdd = document.getElementById('btnAddStamp');
+
+      if (m.already_stamped_today) {
+        dailyBox.className = 'p-3 rounded-2xl text-xs font-bold bg-amber-100 text-amber-900';
+        dailyBox.textContent = 'Sudah mendapat stempel hari ini (batas 1 stempel / hari).';
+        btnAdd.disabled = true;
+      } else if (Number(m.stempel) >= 10) {
+        dailyBox.className = 'p-3 rounded-2xl text-xs font-bold bg-amber-100 text-amber-900';
+        dailyBox.textContent = 'Stempel penuh 10/10. Klaim Grand Reward dulu untuk reset ke 0.';
+        btnAdd.disabled = true;
+      } else {
+        dailyBox.className = 'p-3 rounded-2xl text-xs font-bold bg-emerald-100 text-emerald-900';
+        dailyBox.textContent = 'Siap menerima +1 stempel untuk transaksi hari ini.';
+        btnAdd.disabled = false;
+      }
+
+      document.getElementById('cLabelR3').textContent = currentRewards.r3;
+      document.getElementById('cLabelR5').textContent = currentRewards.r5;
+      document.getElementById('cLabelR10').textContent = currentRewards.r10;
+
+      document.getElementById('cStatusR3').textContent = 'Status: ' + m.reward_3;
+      document.getElementById('cStatusR5').textContent = 'Status: ' + m.reward_5;
+      document.getElementById('cStatusR10').textContent = 'Status: ' + m.reward_10;
+
+      document.getElementById('btnClaimR3').disabled = m.reward_3 !== 'Siap Klaim';
+      document.getElementById('btnClaimR5').disabled = m.reward_5 !== 'Siap Klaim';
+      document.getElementById('btnClaimR10').disabled = m.reward_10 !== 'Siap Klaim';
+    }
+
+    async function handleAddStamp() {
+      if (!activeCashierMember || !verifiedCashierPin) return;
+      const btn = document.getElementById('btnAddStamp');
+      btn.disabled = true;
+
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          body: JSON.stringify({
+            action: 'add_stamp',
+            pin: verifiedCashierPin,
+            wa: activeCashierMember.wa
+          })
+        });
+        const data = await res.json();
+        if (data.status !== 'success') {
+          showToast(data.message || 'Gagal menambah stempel.', 'error');
+          renderCashierMemberPanel(activeCashierMember);
+          return;
+        }
+        activeCashierMember = { ...activeCashierMember, ...data.member };
+        renderCashierMemberPanel(activeCashierMember);
+        showToast(data.message || '+1 Stempel ditambahkan!');
+      } catch (err) {
+        showToast('Gagal menghubungi server.', 'error');
+        btn.disabled = false;
+      }
+    }
+
+    async function handleClaimReward(tier) {
+      if (!activeCashierMember || !verifiedCashierPin) return;
+
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          body: JSON.stringify({
+            action: 'claim_reward',
+            pin: verifiedCashierPin,
+            wa: activeCashierMember.wa,
+            tier
+          })
+        });
+        const data = await res.json();
+        if (data.status !== 'success') {
+          showToast(data.message || 'Gagal memproses klaim.', 'error');
+          return;
+        }
+        activeCashierMember = { ...activeCashierMember, ...data.member };
+        renderCashierMemberPanel(activeCashierMember);
+        showToast(data.message || 'Reward berhasil diklaim!');
+      } catch (err) {
+        showToast('Gagal memproses klaim reward.', 'error');
+      }
+    }
+  </script>
+</body>
+</html>
