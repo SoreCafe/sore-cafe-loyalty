@@ -57,36 +57,30 @@
     </div>
   </div>
 
-  <!-- Modal Input Produk & Konfirmasi Klaim Kasir -->
+  <!-- Modal Input Produk Manual & Konfirmasi Klaim Kasir -->
   <div id="claimModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-[2px] p-4">
     <div class="glass-card rounded-3xl max-w-md w-full p-5 space-y-4">
       <div>
-        <span id="claimModalBadge" class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900">
+        <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900">
           Konfirmasi Klaim Reward
         </span>
         <h3 id="claimModalTitle" class="text-lg font-extrabold text-[#2C211B] mt-1.5">Reward Stempel ke-3</h3>
-        <p id="claimModalSubtitle" class="text-xs text-[#7A6659] mt-0.5">
-          Masukkan atau pilih produk yang diberikan kepada pelanggan sebelum konfirmasi.
+        <p class="text-xs text-[#7A6659] mt-0.5">
+          Ketik manual produk yang dipilih/diberikan kepada pelanggan, lalu konfirmasi.
         </p>
       </div>
 
       <div class="p-3 rounded-2xl bg-[#F7F3EE] border border-[#E7DDD2] text-xs space-y-1">
         <p><span class="text-[#7A6659]">Pelanggan:</span> <strong id="claimMemberInfo">-</strong></p>
-        <p><span class="text-[#7A6659]">Default Reward:</span> <strong id="claimDefaultReward">-</strong></p>
+        <p><span class="text-[#7A6659]">Ketentuan Reward:</span> <strong id="claimDefaultReward">-</strong></p>
       </div>
 
       <form onsubmit="submitConfirmedClaim(event)" class="space-y-3">
         <div>
-          <label class="block text-xs font-bold text-[#5C493D] mb-1">Produk yang Dipilih / Diberikan</label>
-          <input id="claimProductInput" type="text" required
-            placeholder="Contoh: 1 Es Kopi Susu Sore atau 2 Matcha Latte"
+          <label class="block text-xs font-bold text-[#5C493D] mb-1">Produk yang Dipilih (Input Manual)</label>
+          <input id="claimProductInput" type="text" required autocomplete="off"
+            placeholder="Ketik nama produk, misal: Coffee Latte"
             class="w-full px-4 py-2.5 rounded-2xl bg-[#F7F3EE] border border-[#DFD2C3] text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#3B261B]" />
-        </div>
-
-        <!-- Opsi Cepat (bisa diedit sesuai menu Sore Cafe) -->
-        <div>
-          <p class="text-[11px] font-bold text-[#7A6659] mb-1.5">Isi Cepat (Klik untuk mengisi):</p>
-          <div id="quickProductChips" class="flex flex-wrap gap-1.5"></div>
         </div>
 
         <label id="claimResetWarning" class="hidden items-start gap-2 p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-950 font-semibold">
@@ -378,16 +372,10 @@
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbzvcGRjyjjKXxHEbZ2Jk-mFORUh9JBGzb3ys6USRsf82He2AogW1TL5luhywGsTIHbr/exec';
 
-    // Daftar saran cepat produk saat klaim (bisa kamu sesuaikan dengan menu Sore Cafe)
-    const QUICK_CLAIM_PRODUCTS = {
-      3: ['Es Kopi Susu Sore', 'Americano', 'Es Teh Sore'],
-      5: ['Croissant', 'Snack Pilihan', 'Es Kopi Susu Sore'],
-      10: ['2x Es Kopi Susu Sore', '1 Kopi + 1 Croissant', '2 Produk Pilihan Bebas']
-    };
-
     let verifiedCashierPin = '';
     let activeCashierMember = null;
     let pendingClaimTier = null;
+    let claimedProductsByTier = { 3: '', 5: '', 10: '' };
     let currentRewards = {
       r3: '1 Produk Pilihan Cafe',
       r5: '1 Produk Pilihan Cafe',
@@ -561,6 +549,7 @@
         e.target.reset();
 
         if (fromCashier) {
+          claimedProductsByTier = { 3: '', 5: '', 10: '' };
           activeCashierMember = data.member;
           renderCashierMemberPanel(data.member);
         } else {
@@ -612,6 +601,7 @@
     function handleCashierLogout() {
       verifiedCashierPin = '';
       activeCashierMember = null;
+      claimedProductsByTier = { 3: '', 5: '', 10: '' };
       closeClaimModal();
       document.getElementById('cashierWorkspace').classList.add('hidden');
       document.getElementById('cashierMemberPanel').classList.add('hidden');
@@ -638,6 +628,9 @@
           return;
         }
         if (data.rewards) currentRewards = data.rewards;
+        if (!activeCashierMember || activeCashierMember.wa !== data.member.wa) {
+          claimedProductsByTier = { 3: '', 5: '', 10: '' };
+        }
         activeCashierMember = data.member;
         renderCashierMemberPanel(data.member);
       } catch (err) {
@@ -645,6 +638,14 @@
       } finally {
         btn.disabled = false;
       }
+    }
+
+    function formatRewardLabel(tier, defaultLabel) {
+      const customProduct = claimedProductsByTier[tier];
+      if (customProduct) {
+        return `${defaultLabel} — Diklaim: ${customProduct}`;
+      }
+      return defaultLabel;
     }
 
     function renderCashierMemberPanel(m) {
@@ -672,13 +673,13 @@
         btnAdd.disabled = false;
       }
 
-      document.getElementById('cLabelR3').textContent = currentRewards.r3;
-      document.getElementById('cLabelR5').textContent = currentRewards.r5;
-      document.getElementById('cLabelR10').textContent = currentRewards.r10;
+      document.getElementById('cLabelR3').textContent = formatRewardLabel(3, currentRewards.r3);
+      document.getElementById('cLabelR5').textContent = formatRewardLabel(5, currentRewards.r5);
+      document.getElementById('cLabelR10').textContent = formatRewardLabel(10, currentRewards.r10);
 
-      document.getElementById('cStatusR3').textContent = 'Status: ' + m.reward_3;
-      document.getElementById('cStatusR5').textContent = 'Status: ' + m.reward_5;
-      document.getElementById('cStatusR10').textContent = 'Status: ' + m.reward_10;
+      document.getElementById('cStatusR3').textContent = 'Status: ' + (m.reward_3 || 'Belum');
+      document.getElementById('cStatusR5').textContent = 'Status: ' + (m.reward_5 || 'Belum');
+      document.getElementById('cStatusR10').textContent = 'Status: ' + (m.reward_10 || 'Belum');
 
       document.getElementById('btnClaimR3').disabled = m.reward_3 !== 'Siap Klaim';
       document.getElementById('btnClaimR5').disabled = m.reward_5 !== 'Siap Klaim';
@@ -725,8 +726,9 @@
         `${activeCashierMember.nama} (+${activeCashierMember.wa})`;
       document.getElementById('claimDefaultReward').textContent = defaultReward;
 
+      // Selalu kosongkan input agar kasir mengetik manual setiap kali klaim
       const input = document.getElementById('claimProductInput');
-      input.value = tier === 10 ? '' : defaultReward;
+      input.value = '';
 
       const warnBox = document.getElementById('claimResetWarning');
       if (tier === 10) {
@@ -736,21 +738,6 @@
         warnBox.classList.add('hidden');
         warnBox.classList.remove('flex');
       }
-
-      const chipsContainer = document.getElementById('quickProductChips');
-      chipsContainer.innerHTML = '';
-      const suggestions = QUICK_CLAIM_PRODUCTS[tier] || [defaultReward];
-      suggestions.forEach((item) => {
-        const chip = document.createElement('button');
-        chip.type = 'button';
-        chip.textContent = item;
-        chip.className = 'px-2.5 py-1 rounded-full bg-[#EFE7DC] hover:bg-[#E1D4C3] text-[#3B261B] text-[11px] font-semibold transition';
-        chip.onclick = () => {
-          input.value = item;
-          input.focus();
-        };
-        chipsContainer.appendChild(chip);
-      });
 
       const modal = document.getElementById('claimModal');
       modal.classList.remove('hidden');
@@ -769,9 +756,10 @@
       e.preventDefault();
       if (!activeCashierMember || !verifiedCashierPin || !pendingClaimTier) return;
 
+      const tierToClaim = pendingClaimTier;
       const produkDipilih = document.getElementById('claimProductInput').value.trim();
       if (!produkDipilih) {
-        showToast('Silakan isi produk yang dipilih dulu.', 'error');
+        showToast('Silakan ketik produk yang dipilih dulu.', 'error');
         return;
       }
 
@@ -786,7 +774,7 @@
             action: 'claim_reward',
             pin: verifiedCashierPin,
             wa: activeCashierMember.wa,
-            tier: pendingClaimTier,
+            tier: tierToClaim,
             produk_klaim: produkDipilih
           })
         });
@@ -795,10 +783,11 @@
           showToast(data.message || 'Gagal memproses klaim.', 'error');
           return;
         }
+        claimedProductsByTier[tierToClaim] = produkDipilih;
         activeCashierMember = { ...activeCashierMember, ...data.member };
         renderCashierMemberPanel(activeCashierMember);
         closeClaimModal();
-        showToast((data.message || 'Reward berhasil diklaim!') + ` (${produkDipilih})`);
+        showToast((data.message || 'Reward berhasil diklaim!') + ` — Produk: ${produkDipilih}`);
       } catch (err) {
         showToast('Gagal memproses klaim reward.', 'error');
       } finally {
