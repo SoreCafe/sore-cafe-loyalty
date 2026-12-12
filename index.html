@@ -7,93 +7,311 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --sore-cream: #F6F1EA;
+      --sore-surface: #FFFDF9;
+      --sore-espresso: #261710;
+      --sore-roast: #432A1D;
+      --sore-caramel: #C68B59;
+      --sore-border: #E6DBD0;
+    }
+
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: #F7F3EE;
-      color: #2C211B;
+      background-color: var(--sore-cream);
+      color: var(--sore-espresso);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(198, 139, 89, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(67, 42, 29, 0.08), transparent 40%);
     }
-    .glass-card {
-      background: #FFFDF9;
-      border: 1px solid #E7DDD2;
-      box-shadow: 0 10px 30px -10px rgba(58, 39, 26, 0.08);
+
+    .font-logo {
+      font-family: 'Fraunces', Georgia, serif;
+      letter-spacing: -0.03em;
+    }
+
+    .surface-card {
+      background: var(--sore-surface);
+      border: 1px solid var(--sore-border);
+      box-shadow: 0 14px 34px -18px rgba(38, 23, 16, 0.16);
+    }
+
+    /* Animasi Kartu Loyalty Digital */
+    .loyalty-vip-card {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 85% 15%, rgba(217, 160, 102, 0.24), transparent 45%),
+        radial-gradient(circle at 15% 90%, rgba(140, 88, 48, 0.22), transparent 50%),
+        linear-gradient(135deg, #2B1A12 0%, #3D261B 52%, #22140E 100%);
+      box-shadow: 0 22px 42px -18px rgba(34, 20, 14, 0.55);
+      transform-style: preserve-3d;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+
+    .loyalty-vip-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 26px 48px -18px rgba(34, 20, 14, 0.65);
+    }
+
+    .loyalty-vip-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255, 248, 238, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 248, 238, 0.04) 1px, transparent 1px);
+      background-size: 22px 22px;
+      pointer-events: none;
+    }
+
+    .card-shimmer {
+      position: absolute;
+      top: -40%;
+      left: -65%;
+      width: 48%;
+      height: 180%;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 244, 224, 0.15),
+        transparent
+      );
+      transform: rotate(22deg);
+      animation: shimmerSweep 5.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes shimmerSweep {
+      0%, 66% {
+        left: -65%;
+      }
+      100% {
+        left: 135%;
+      }
+    }
+
+    @keyframes cardPopIn {
+      0% {
+        opacity: 0;
+        transform: translateY(14px) scale(0.97);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .animate-card-enter {
+      animation: cardPopIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes stampPress {
+      0% {
+        opacity: 0;
+        transform: scale(1.38) rotate(-8deg);
+      }
+      65% {
+        opacity: 1;
+        transform: scale(0.94) rotate(1deg);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+      }
+    }
+
+    .stamp-stamped {
+      animation: stampPress 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes floatSoft {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-2px);
+      }
+    }
+
+    .badge-glow {
+      animation: floatSoft 2.6s ease-in-out infinite;
+    }
+
+    /* Animasi Stamp Celebration untuk Kasir & IG Story */
+    @keyframes rubberSlam {
+      0% {
+        opacity: 0;
+        transform: scale(2.4) rotate(-18deg);
+      }
+      55% {
+        opacity: 1;
+        transform: scale(0.9) rotate(-4deg);
+      }
+      75% {
+        transform: scale(1.04) rotate(-6deg);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) rotate(-5deg);
+      }
+    }
+
+    .animate-rubber-slam {
+      animation: rubberSlam 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
+    }
+
+    @keyframes confettiFall {
+      0% {
+        opacity: 1;
+        transform: translateY(-20px) rotate(0deg) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(260px) rotate(320deg) scale(0.7);
+      }
+    }
+
+    .confetti-piece {
+      position: absolute;
+      top: 0;
+      border-radius: 9999px;
+      animation: confettiFall 1.8s ease-out forwards;
+      pointer-events: none;
     }
   </style>
 </head>
 <body class="min-h-screen antialiased selection:bg-amber-200 selection:text-stone-900">
 
   <!-- Top Header -->
-  <header class="sticky top-0 z-30 bg-[#FFFDF9]/90 backdrop-blur border-b border-[#E7DDD2]">
-    <div class="max-w-xl mx-auto px-4 py-3.5 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-2xl bg-[#3B261B] text-[#F7F3EE] flex items-center justify-center font-extrabold text-lg shadow-sm">
-          S
+  <header class="sticky top-0 z-30 bg-[#FFFDF9]/90 backdrop-blur-md border-b border-[#E6DBD0]">
+    <div class="max-w-xl mx-auto px-4 py-3.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-2xl bg-[#2B1A12] text-[#FFF8EE] flex flex-col items-center justify-center leading-none shadow-sm shrink-0">
+          <span class="font-logo text-sm font-extrabold">sorè</span>
         </div>
-        <div>
-          <h1 class="font-extrabold text-base leading-tight text-[#2C211B]">Sore Cafe &amp; Space</h1>
-          <p class="text-xs text-[#7A6659]">Neighborhood Loyalty Card</p>
+        <div class="truncate">
+          <h1 class="font-logo text-base font-extrabold leading-tight text-[#261710] truncate">sorè</h1>
+          <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-[#7D6656] truncate">Cafe &amp; Space</p>
         </div>
       </div>
 
-      <div class="flex items-center gap-1.5 bg-[#EFE7DC] p-1 rounded-xl">
+      <div class="flex items-center gap-1 bg-[#EFE6DA] p-1 rounded-xl shrink-0">
         <button id="tabBtnCustomer" type="button" onclick="switchMode('customer')"
-          class="px-3 py-1.5 rounded-lg text-xs font-bold transition bg-[#3B261B] text-[#FFFDF9]">
+          class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition bg-[#2B1A12] text-[#FFFDF9]">
           Pelanggan
         </button>
         <button id="tabBtnCashier" type="button" onclick="switchMode('cashier')"
-          class="px-3 py-1.5 rounded-lg text-xs font-bold transition text-[#5C493D] hover:text-[#2C211B]">
+          class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition text-[#5E493B] hover:text-[#261710]">
           Kasir
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Global Alert Toast -->
+  <!-- Global Toast -->
   <div id="toastBox" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden max-w-md w-[92%]">
-    <div id="toastInner" class="px-4 py-3 rounded-2xl shadow-lg text-sm font-semibold text-white flex items-center justify-between gap-3">
+    <div id="toastInner" class="px-4 py-3 rounded-2xl shadow-xl text-sm font-semibold text-white flex items-center justify-between gap-3">
       <span id="toastMessage"></span>
       <button type="button" onclick="hideToast()" class="text-xs opacity-80 hover:opacity-100">✕</button>
     </div>
   </div>
 
-  <!-- Modal Input Produk Manual & Konfirmasi Klaim Kasir -->
+  <!-- Overlay Animasi Cap Stempel Kasir (Bahan IG Story & Bukti ke Pelanggan) -->
+  <div id="stampCelebrationOverlay" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+    <div class="relative max-w-sm w-full rounded-[2rem] overflow-hidden shadow-2xl border border-amber-300/30 bg-gradient-to-b from-[#2B1A12] via-[#3A2419] to-[#21130D] text-[#FFF8EE] p-6 text-center space-y-5 animate-card-enter">
+      <div id="confettiContainer" class="absolute inset-0 overflow-hidden pointer-events-none"></div>
+
+      <div class="relative z-10 flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.18em] text-[#E4B88C]">
+        <span>sorè loyalty pass</span>
+        <span id="celebDateLabel">HARI INI</span>
+      </div>
+
+      <!-- Cap Stempel Raksasa Beranimasi -->
+      <div class="relative z-10 py-2 flex justify-center">
+        <div id="rubberStampBadge"
+          class="animate-rubber-slam w-44 h-44 rounded-full border-4 border-dashed border-[#F3C68F] bg-[#1E110B]/80 shadow-inner flex flex-col items-center justify-center p-3">
+          <span class="text-[9px] font-extrabold uppercase tracking-[0.22em] text-[#E6B88A]">STAMP VERIFIED</span>
+          <span class="font-logo text-4xl font-extrabold text-white leading-none mt-1">sorè</span>
+          <span class="text-[9px] font-extrabold uppercase tracking-[0.2em] text-[#F3C68F] mt-1">CAFE &amp; SPACE</span>
+          <span id="celebStampNumber"
+            class="mt-2 px-3 py-0.5 rounded-full bg-[#F3C68F] text-[#261710] text-xs font-extrabold tracking-wide">
+            STAMP #1
+          </span>
+        </div>
+      </div>
+
+      <!-- Info Pelanggan & Progres -->
+      <div class="relative z-10 space-y-1.5">
+        <p class="text-xs text-[#DFC7B0]">Terima kasih sudah mampir,</p>
+        <h3 id="celebMemberName" class="text-2xl font-extrabold text-white tracking-tight">-</h3>
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 text-xs font-bold text-[#FFE4C4]">
+          <span>Progres Kartu:</span>
+          <span id="celebProgressText" class="text-amber-300">1 / 10</span>
+        </div>
+        <p id="celebMilestoneHint" class="text-xs text-[#E8D4C0] pt-1">
+          2 stempel lagi menuju gratis 1 Es Kopi Susu Sore!
+        </p>
+      </div>
+
+      <!-- Kontrol Tutup / Tahan Layar untuk Foto Story -->
+      <div class="relative z-10 pt-1 space-y-2">
+        <div class="flex gap-2">
+          <button id="btnHoldCelebration" type="button" onclick="toggleHoldCelebration()"
+            class="flex-1 py-2.5 rounded-2xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold transition">
+            Tahan Layar (Story)
+          </button>
+          <button type="button" onclick="closeStampCelebration()"
+            class="flex-1 py-2.5 rounded-2xl bg-[#F3C68F] hover:bg-[#eab87a] text-[#261710] text-xs font-extrabold transition">
+            Selesai
+          </button>
+        </div>
+        <p id="celebAutoCloseText" class="text-[10px] text-[#C8AF97]">
+          Menutup otomatis dalam beberapa detik • Siap direkam untuk IG Story
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Konfirmasi Klaim Kasir (Input Produk Manual) -->
   <div id="claimModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-[2px] p-4">
-    <div class="glass-card rounded-3xl max-w-md w-full p-5 space-y-4">
+    <div class="surface-card rounded-3xl max-w-md w-full p-5 space-y-4 animate-card-enter">
       <div>
         <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900">
           Konfirmasi Klaim Reward
         </span>
-        <h3 id="claimModalTitle" class="text-lg font-extrabold text-[#2C211B] mt-1.5">Reward Stempel ke-3</h3>
-        <p class="text-xs text-[#7A6659] mt-0.5">
-          Ketik manual produk yang dipilih/diberikan kepada pelanggan, lalu konfirmasi.
+        <h3 id="claimModalTitle" class="text-lg font-extrabold text-[#261710] mt-1.5">Reward Stempel ke-3</h3>
+        <p class="text-xs text-[#7D6656] mt-0.5">
+          Ketik manual produk yang dipilih pelanggan, lalu konfirmasi.
         </p>
       </div>
 
-      <div class="p-3 rounded-2xl bg-[#F7F3EE] border border-[#E7DDD2] text-xs space-y-1">
-        <p><span class="text-[#7A6659]">Pelanggan:</span> <strong id="claimMemberInfo">-</strong></p>
-        <p><span class="text-[#7A6659]">Ketentuan Reward:</span> <strong id="claimDefaultReward">-</strong></p>
+      <div class="p-3 rounded-2xl bg-[#F6F1EA] border border-[#E6DBD0] text-xs space-y-1">
+        <p><span class="text-[#7D6656]">Pelanggan:</span> <strong id="claimMemberInfo">-</strong></p>
+        <p><span class="text-[#7D6656]">Ketentuan Reward:</span> <strong id="claimDefaultReward">-</strong></p>
       </div>
 
       <form onsubmit="submitConfirmedClaim(event)" class="space-y-3">
         <div>
-          <label class="block text-xs font-bold text-[#5C493D] mb-1">Produk yang Dipilih (Input Manual)</label>
+          <label class="block text-xs font-bold text-[#432A1D] mb-1">Produk yang Diklaim</label>
           <input id="claimProductInput" type="text" required autocomplete="off"
             placeholder="Ketik nama produk, misal: Americano"
-            class="w-full px-4 py-2.5 rounded-2xl bg-[#F7F3EE] border border-[#DFD2C3] text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#3B261B]" />
+            class="w-full px-4 py-2.5 rounded-2xl bg-[#F6F1EA] border border-[#DECFC0] text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#2B1A12]" />
         </div>
 
         <label id="claimResetWarning" class="hidden items-start gap-2 p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-950 font-semibold">
-          <span>⚠️ Grand Reward ke-10 akan mereset stempel kembali ke <strong>0/10</strong> dan menambah <strong>Total Siklus (+1)</strong>.</span>
+          <span>⚠️ Grand Reward ke-10 akan mereset stempel ke <strong>0/10</strong> dan menambah <strong>Total Siklus (+1)</strong>.</span>
         </label>
 
         <div class="flex gap-2 pt-2">
           <button type="button" onclick="closeClaimModal()"
-            class="flex-1 py-2.5 rounded-2xl bg-[#EFE7DC] hover:bg-[#E3D7C7] text-[#3B261B] text-xs font-bold transition">
+            class="flex-1 py-2.5 rounded-2xl bg-[#EFE6DA] hover:bg-[#E2D5C5] text-[#2B1A12] text-xs font-bold transition">
             Batal
           </button>
           <button type="submit" id="btnConfirmClaim"
-            class="flex-1 py-2.5 rounded-2xl bg-[#3B261B] hover:bg-[#291911] text-[#FFFDF9] text-xs font-bold transition">
+            class="flex-1 py-2.5 rounded-2xl bg-[#2B1A12] hover:bg-[#1B0F09] text-[#FFFDF9] text-xs font-bold transition">
             Konfirmasi Klaim
           </button>
         </div>
@@ -103,222 +321,285 @@
 
   <main class="max-w-xl mx-auto px-4 py-6 space-y-6">
 
-    <!-- ==================== MODE PELANGGAN ==================== -->
+    <!-- ==================== HALAMAN PELANGGAN ==================== -->
     <section id="customerSection" class="space-y-5">
 
-      <!-- Sub-nav Pelanggan: Cek Kartu vs Daftar Baru -->
-      <div class="grid grid-cols-2 gap-2 bg-[#EFE7DC] p-1.5 rounded-2xl">
+      <!-- Pilihan Akses Pelanggan -->
+      <div class="grid grid-cols-2 gap-2 bg-[#EFE6DA] p-1.5 rounded-2xl">
         <button id="subTabCheck" type="button" onclick="switchCustomerSubTab('check')"
-          class="py-2 rounded-xl text-xs font-bold bg-[#FFFDF9] text-[#2C211B] shadow-sm transition">
-          Cek Kartu Stempel
+          class="py-2.5 rounded-xl text-xs font-bold bg-[#FFFDF9] text-[#261710] shadow-sm transition">
+          Kartu &amp; Cek Stempel
         </button>
         <button id="subTabRegister" type="button" onclick="switchCustomerSubTab('register')"
-          class="py-2 rounded-xl text-xs font-bold text-[#6E5A4D] hover:text-[#2C211B] transition">
-          Daftar Member Baru
+          class="py-2.5 rounded-xl text-xs font-bold text-[#6E5849] hover:text-[#261710] transition">
+          Input Data Diri (Daftar)
         </button>
       </div>
 
+      <!-- Akses Cepat Nomor Tersimpan di Perangkat Pelanggan -->
+      <div id="savedWaBanner" class="hidden surface-card rounded-2xl px-4 py-3 flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-[#8C6D53]">Kartu Tersimpan di HP Ini</p>
+          <p id="savedWaLabel" class="text-xs font-extrabold text-[#261710] truncate">-</p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" onclick="openSavedCustomerCard()"
+            class="px-3 py-1.5 rounded-xl bg-[#2B1A12] hover:bg-[#1B0F09] text-[#FFFDF9] text-xs font-bold transition">
+            Buka Kartu
+          </button>
+          <button type="button" onclick="forgetSavedCustomer()" title="Hapus nomor tersimpan"
+            class="px-2.5 py-1.5 rounded-xl bg-[#EFE6DA] hover:bg-[#E2D5C5] text-[#5E493B] text-xs font-bold transition">
+            ✕
+          </button>
+        </div>
+      </div>
+
       <!-- Form Cek Kartu -->
-      <div id="checkCardPanel" class="glass-card rounded-3xl p-5 space-y-4">
+      <div id="checkCardPanel" class="surface-card rounded-3xl p-5 space-y-3.5">
         <div>
-          <h2 class="text-lg font-extrabold text-[#2C211B]">Lihat Stempel Kamu</h2>
-          <p class="text-xs text-[#7A6659] mt-0.5">Masukkan nomor WhatsApp yang terdaftar di Sore Cafe &amp; Space.</p>
+          <h2 class="text-lg font-extrabold text-[#261710]">Cek Kartu Loyalty Kamu</h2>
+          <p class="text-xs text-[#7D6656] mt-0.5">Masukkan nomor WhatsApp kamu untuk melihat jumlah stempel &amp; status reward.</p>
         </div>
 
         <form onsubmit="handleCustomerCheck(event)" class="flex gap-2">
           <input id="customerWaInput" type="tel" required placeholder="Contoh: 081234567890"
-            class="flex-1 px-4 py-3 rounded-2xl bg-[#F7F3EE] border border-[#DFD2C3] text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#3B261B]" />
+            class="flex-1 px-4 py-3 rounded-2xl bg-[#F6F1EA] border border-[#DECFC0] text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#2B1A12]" />
           <button type="submit" id="btnCheckWa"
-            class="px-5 py-3 rounded-2xl bg-[#3B261B] hover:bg-[#291911] text-[#FFFDF9] text-sm font-bold transition shrink-0">
-            Cek
+            class="px-5 py-3 rounded-2xl bg-[#2B1A12] hover:bg-[#1B0F09] text-[#FFFDF9] text-sm font-bold transition shrink-0">
+            Lihat Kartu
           </button>
         </form>
       </div>
 
-      <!-- Form Registrasi Mandiri -->
-      <div id="registerPanel" class="glass-card rounded-3xl p-5 space-y-4 hidden">
+      <!-- Form Input Data Diri / Registrasi Mandiri Pelanggan -->
+      <div id="registerPanel" class="surface-card rounded-3xl p-5 space-y-4 hidden">
         <div>
-          <h2 class="text-lg font-extrabold text-[#2C211B]">Registrasi Member Baru</h2>
-          <p class="text-xs text-[#7A6659] mt-0.5">Daftar sekali saja, selanjutnya cukup sebutkan nomor WA ke kasir.</p>
+          <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900">
+            Member Baru
+          </span>
+          <h2 class="text-lg font-extrabold text-[#261710] mt-1">Input Data Diri Pelanggan</h2>
+          <p class="text-xs text-[#7D6656] mt-0.5">Isi data di bawah untuk membuat kartu loyalty &amp; menyimpannya di perangkatmu.</p>
         </div>
 
         <form onsubmit="handleRegister(event, false)" class="space-y-3.5">
           <div>
-            <label class="block text-xs font-bold text-[#5C493D] mb-1">Nama Panggilan</label>
+            <label class="block text-xs font-bold text-[#432A1D] mb-1">Nama Panggilan</label>
             <input id="regName" type="text" required placeholder="Contoh: Raka"
-              class="w-full px-4 py-2.5 rounded-2xl bg-[#F7F3EE] border border-[#DFD2C3] text-sm focus:outline-none focus:ring-2 focus:ring-[#3B261B]" />
+              class="w-full px-4 py-2.5 rounded-2xl bg-[#F6F1EA] border border-[#DECFC0] text-sm focus:outline-none focus:ring-2 focus:ring-[#2B1A12]" />
           </div>
 
           <div>
-            <label class="block text-xs font-bold text-[#5C493D] mb-1">Nomor WhatsApp</label>
+            <label class="block text-xs font-bold text-[#432A1D] mb-1">Nomor WhatsApp</label>
             <input id="regWa" type="tel" required placeholder="Contoh: 081234567890"
-              class="w-full px-4 py-2.5 rounded-2xl bg-[#F7F3EE] border border-[#DFD2C3] text-sm focus:outline-none focus:ring-2 focus:ring-[#3B261B]" />
+              class="w-full px-4 py-2.5 rounded-2xl bg-[#F6F1EA] border border-[#DECFC0] text-sm focus:outline-none focus:ring-2 focus:ring-[#2B1A12]" />
           </div>
 
           <div>
-            <label class="block text-xs font-bold text-[#5C493D] mb-1">Domisili</label>
+            <label class="block text-xs font-bold text-[#432A1D] mb-1">Domisili</label>
             <select id="regDomisili"
-              class="w-full px-4 py-2.5 rounded-2xl bg-[#F7F3EE] border border-[#DFD2C3] text-sm focus:outline-none focus:ring-2 focus:ring-[#3B261B]">
+              class="w-full px-4 py-2.5 rounded-2xl bg-[#F6F1EA] border border-[#DECFC0] text-sm focus:outline-none focus:ring-2 focus:ring-[#2B1A12]">
               <option value="Warga Perumahan">Warga Perumahan</option>
               <option value="Umum">Umum</option>
             </select>
           </div>
 
           <button type="submit" id="btnRegister"
-            class="w-full py-3 rounded-2xl bg-[#3B261B] hover:bg-[#291911] text-[#FFFDF9] text-sm font-bold transition">
-            Daftar Sekarang
+            class="w-full py-3 rounded-2xl bg-[#2B1A12] hover:bg-[#1B0F09] text-[#FFFDF9] text-sm font-bold transition">
+            Buat &amp; Tampilkan Kartu Loyalty
           </button>
         </form>
       </div>
 
-      <!-- Kartu Stempel Pelanggan -->
-      <div id="memberCardDisplay" class="glass-card rounded-3xl p-5 space-y-5 hidden">
-        <div class="flex items-start justify-between gap-3 border-b border-[#EFE7DC] pb-4">
-          <div>
-            <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#EFE7DC] text-[#5C493D]" id="cardDomisili">
-              Warga Perumahan
+      <!-- Kartu Loyalty Digital Beranimasi + Stempel "sorè / CAFE & SPACE" -->
+      <div id="memberCardDisplay" class="space-y-4 hidden animate-card-enter">
+
+        <!-- Kartu Utama Bergaya VIP -->
+        <div class="loyalty-vip-card rounded-3xl p-5 text-[#FFF8EE]">
+          <div class="card-shimmer"></div>
+
+          <div class="relative z-10 flex items-start justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#E6B88A]">
+                  Loyalty Member Card
+                </span>
+                <span id="cardDomisili" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/10 text-[#F6E6D6]">
+                  Member
+                </span>
+              </div>
+              <h3 id="cardName" class="text-2xl font-extrabold tracking-tight text-white mt-2">-</h3>
+              <p id="cardWa" class="text-xs text-[#DFC7B0] font-medium mt-0.5">-</p>
+            </div>
+
+            <div class="text-right shrink-0">
+              <span class="font-logo text-xl font-extrabold text-[#FFF8EE] block leading-none">sorè</span>
+              <span class="text-[9px] font-bold uppercase tracking-[0.18em] text-[#D7A87B]">Cafe &amp; Space</span>
+              <div class="mt-2.5 inline-block px-2.5 py-1 rounded-xl bg-white/10 text-[11px] font-bold text-[#FFE8CC]">
+                Siklus: <span id="cardCycles">0x</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Progress Bar Menuju 10 Stempel -->
+          <div class="relative z-10 mt-5 pt-4 border-t border-white/10">
+            <div class="flex items-center justify-between text-xs font-bold mb-2">
+              <span class="text-[#DFC7B0]">Progres Siklus Berjalan</span>
+              <span id="cardStampCounter" class="text-[#FFE4C4]">0 / 10 Stempel</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-white/10 overflow-hidden">
+              <div id="cardProgressBar"
+                class="h-full rounded-full bg-gradient-to-r from-[#D49A6A] to-[#F3C68F] transition-all duration-500 ease-out"
+                style="width: 0%;"></div>
+            </div>
+            <div class="flex items-center justify-between mt-3 gap-2">
+              <p id="cardNextMilestoneText" class="text-[11px] text-[#E8D4C0]">
+                Kumpulkan stempel setiap kunjungan untuk buka reward.
+              </p>
+              <button id="btnSaveCardLocal" type="button" onclick="saveCurrentCustomerToDevice()"
+                class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-[11px] font-bold transition shrink-0">
+                Simpan Kartu
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Koleksi Stempel dengan Logo Teks "sorè / CAFE & SPACE" (Tanpa Biji Kopi) -->
+        <div class="surface-card rounded-3xl p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h4 class="font-extrabold text-sm text-[#261710]">Koleksi Stempel</h4>
+              <p class="text-[11px] text-[#7D6656]">Cap otomatis bertambah saat kasir memproses kunjunganmu</p>
+            </div>
+            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#F6F1EA] border border-[#E6DBD0] text-[#432A1D]">
+              Max 1x / Hari
             </span>
-            <h3 id="cardName" class="text-xl font-extrabold text-[#2C211B] mt-1.5">-</h3>
-            <p id="cardWa" class="text-xs text-[#7A6659] font-medium">-</p>
           </div>
-          <div class="text-right">
-            <p class="text-[11px] text-[#7A6659] font-semibold">Siklus Selesai</p>
-            <p id="cardCycles" class="text-lg font-extrabold text-[#3B261B]">0x</p>
+
+          <div id="stampGrid" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5"></div>
+
+          <!-- Daftar Milestone Reward -->
+          <div class="space-y-2 pt-2 border-t border-[#EFE6DA]">
+            <p class="text-xs font-bold text-[#432A1D]">Status Reward</p>
+
+            <div class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-[#F6F1EA] border border-[#E6DBD0] text-xs">
+              <div class="min-w-0">
+                <span class="font-extrabold text-[#261710]">Stempel ke-3:</span>
+                <span id="labelReward3" class="text-[#5E493B]">-</span>
+              </div>
+              <span id="badgeReward3" class="px-2.5 py-1 rounded-full font-bold text-[11px] shrink-0">Belum</span>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-[#F6F1EA] border border-[#E6DBD0] text-xs">
+              <div class="min-w-0">
+                <span class="font-extrabold text-[#261710]">Stempel ke-5:</span>
+                <span id="labelReward5" class="text-[#5E493B]">-</span>
+              </div>
+              <span id="badgeReward5" class="px-2.5 py-1 rounded-full font-bold text-[11px] shrink-0">Belum</span>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-amber-50/90 border border-amber-200 text-xs">
+              <div class="min-w-0">
+                <span class="font-extrabold text-amber-950">Stempel ke-10:</span>
+                <span id="labelReward10" class="text-amber-900">-</span>
+              </div>
+              <span id="badgeReward10" class="px-2.5 py-1 rounded-full font-bold text-[11px] shrink-0">Belum</span>
+            </div>
           </div>
         </div>
-
-        <!-- Progres 10 Stempel -->
-        <div>
-          <div class="flex items-center justify-between text-xs font-bold mb-2.5">
-            <span class="text-[#5C493D]">Progres Stempel Siklus Ini</span>
-            <span id="cardStampCounter" class="text-[#3B261B]">0 / 10 Stempel</span>
-          </div>
-          <div id="stampGrid" class="grid grid-cols-5 gap-2.5"></div>
-        </div>
-
-        <!-- Info Milestone Reward -->
-        <div class="space-y-2 pt-1">
-          <p class="text-xs font-bold text-[#5C493D]">Milestone Hadiah</p>
-
-          <div class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-[#F7F3EE] border border-[#E7DDD2] text-xs">
-            <div>
-              <span class="font-extrabold text-[#2C211B]">Stempel ke-3:</span>
-              <span id="labelReward3" class="text-[#5C493D]">1 Produk Pilihan Cafe</span>
-            </div>
-            <span id="badgeReward3" class="px-2.5 py-1 rounded-full font-bold text-[11px] bg-stone-200 text-stone-700 shrink-0">Belum</span>
-          </div>
-
-          <div class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-[#F7F3EE] border border-[#E7DDD2] text-xs">
-            <div>
-              <span class="font-extrabold text-[#2C211B]">Stempel ke-5:</span>
-              <span id="labelReward5" class="text-[#5C493D]">1 Produk Pilihan Cafe</span>
-            </div>
-            <span id="badgeReward5" class="px-2.5 py-1 rounded-full font-bold text-[11px] bg-stone-200 text-stone-700 shrink-0">Belum</span>
-          </div>
-
-          <div class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-amber-50/80 border border-amber-200 text-xs">
-            <div>
-              <span class="font-extrabold text-amber-950">Stempel ke-10 (Grand):</span>
-              <span id="labelReward10" class="text-amber-900">2 Produk Bebas Pilih</span>
-            </div>
-            <span id="badgeReward10" class="px-2.5 py-1 rounded-full font-bold text-[11px] bg-amber-200 text-amber-950 shrink-0">Belum</span>
-          </div>
-        </div>
-
-        <p class="text-[11px] text-[#7A6659] text-center">
-          Aturan: Maksimal 1 stempel per transaksi &amp; 1x per hari. Setelah stempel ke-10 diklaim, kartu kembali ke 0.
-        </p>
       </div>
     </section>
 
-    <!-- ==================== MODE KASIR ==================== -->
+    <!-- ==================== HALAMAN KASIR ==================== -->
     <section id="cashierSection" class="space-y-5 hidden">
 
       <!-- Login PIN Kasir -->
-      <div id="cashierLoginBox" class="glass-card rounded-3xl p-5 space-y-4">
+      <div id="cashierLoginBox" class="surface-card rounded-3xl p-5 space-y-4">
         <div>
-          <h2 class="text-lg font-extrabold text-[#2C211B]">Panel Kasir</h2>
-          <p class="text-xs text-[#7A6659] mt-0.5">Masukkan PIN kasir untuk mencari member, memberi stempel, dan memproses klaim hadiah.</p>
+          <h2 class="text-lg font-extrabold text-[#261710]">Masuk Panel Kasir</h2>
+          <p class="text-xs text-[#7D6656] mt-0.5">Masukkan PIN kasir untuk langsung mengelola stempel &amp; klaim reward.</p>
         </div>
 
         <form onsubmit="handleCashierLogin(event)" class="flex gap-2">
           <input id="cashierPinInput" type="password" inputmode="numeric" required placeholder="Masukkan PIN Kasir"
-            class="flex-1 px-4 py-3 rounded-2xl bg-[#F7F3EE] border border-[#DFD2C3] text-sm font-bold tracking-widest focus:outline-none focus:ring-2 focus:ring-[#3B261B]" />
+            class="flex-1 px-4 py-3 rounded-2xl bg-[#F6F1EA] border border-[#DECFC0] text-sm font-bold tracking-widest focus:outline-none focus:ring-2 focus:ring-[#2B1A12]" />
           <button type="submit" id="btnCashierLogin"
-            class="px-5 py-3 rounded-2xl bg-[#3B261B] hover:bg-[#291911] text-[#FFFDF9] text-sm font-bold transition">
+            class="px-5 py-3 rounded-2xl bg-[#2B1A12] hover:bg-[#1B0F09] text-[#FFFDF9] text-sm font-bold transition">
             Masuk
           </button>
         </form>
       </div>
 
-      <!-- Workspace Kasir (Setelah PIN Valid) -->
+      <!-- Workspace Kasir (Fokus Stempel & Klaim) -->
       <div id="cashierWorkspace" class="space-y-5 hidden">
-        <div class="flex items-center justify-between bg-[#EFE7DC] px-4 py-2.5 rounded-2xl text-xs">
-          <span class="font-bold text-[#3B261B]">● Mode Kasir Aktif</span>
+        <div class="flex items-center justify-between bg-[#EFE6DA] px-4 py-2.5 rounded-2xl text-xs">
+          <span class="font-bold text-[#2B1A12]">● Poin Stempel &amp; Klaim Aktif</span>
           <button type="button" onclick="handleCashierLogout()" class="font-bold text-rose-700 hover:underline">Keluar</button>
         </div>
 
-        <!-- Cari Nomor WA Pelanggan -->
-        <div class="glass-card rounded-3xl p-5 space-y-3.5">
-          <h3 class="font-extrabold text-base text-[#2C211B]">Cari Member via Nomor WA</h3>
+        <!-- Cari Member -->
+        <div class="surface-card rounded-3xl p-5 space-y-3.5">
+          <h3 class="font-extrabold text-base text-[#261710]">Cari Member (Nomor WA)</h3>
           <form onsubmit="handleCashierSearch(event)" class="flex gap-2">
             <input id="cashierSearchWa" type="tel" required placeholder="Ketik nomor WA pelanggan..."
-              class="flex-1 px-4 py-2.5 rounded-2xl bg-[#F7F3EE] border border-[#DFD2C3] text-sm focus:outline-none focus:ring-2 focus:ring-[#3B261B]" />
+              class="flex-1 px-4 py-2.5 rounded-2xl bg-[#F6F1EA] border border-[#DECFC0] text-sm focus:outline-none focus:ring-2 focus:ring-[#2B1A12]" />
             <button type="submit" id="btnCashierSearch"
-              class="px-5 py-2.5 rounded-2xl bg-[#3B261B] hover:bg-[#291911] text-[#FFFDF9] text-sm font-bold transition">
+              class="px-5 py-2.5 rounded-2xl bg-[#2B1A12] hover:bg-[#1B0F09] text-[#FFFDF9] text-sm font-bold transition">
               Cari
             </button>
           </form>
         </div>
 
-        <!-- Hasil Pencarian & Aksi Kasir -->
-        <div id="cashierMemberPanel" class="glass-card rounded-3xl p-5 space-y-4 hidden">
-          <div class="flex items-start justify-between gap-2 border-b border-[#EFE7DC] pb-3">
+        <!-- Panel Aksi Stempel & Klaim Member -->
+        <div id="cashierMemberPanel" class="surface-card rounded-3xl p-5 space-y-4 hidden animate-card-enter">
+          <div class="flex items-start justify-between gap-2 border-b border-[#EFE6DA] pb-3.5">
             <div>
-              <h4 id="cMemberName" class="text-lg font-extrabold text-[#2C211B]">-</h4>
-              <p id="cMemberWa" class="text-xs text-[#7A6659]">-</p>
-              <span id="cMemberDomisili" class="inline-block mt-1 text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#EFE7DC] text-[#5C493D]">-</span>
+              <h4 id="cMemberName" class="text-lg font-extrabold text-[#261710]">-</h4>
+              <p id="cMemberWa" class="text-xs text-[#7D6656]">-</p>
+              <span id="cMemberDomisili" class="inline-block mt-1 text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#EFE6DA] text-[#432A1D]">-</span>
             </div>
             <div class="text-right">
-              <span class="text-[11px] text-[#7A6659] block">Stempel Saat Ini</span>
-              <span id="cMemberStamp" class="text-2xl font-extrabold text-[#3B261B]">0/10</span>
-              <span class="text-[11px] text-[#7A6659] block">Siklus: <strong id="cMemberCycles">0</strong></span>
+              <span class="text-[11px] text-[#7D6656] block">Poin Stempel</span>
+              <span id="cMemberStamp" class="text-2xl font-extrabold text-[#2B1A12]">0/10</span>
+              <span class="text-[11px] text-[#7D6656] block">Siklus: <strong id="cMemberCycles">0</strong></span>
             </div>
           </div>
+
+          <!-- Grid Preview Stempel Kasir -->
+          <div id="cashierStampPreview" class="grid grid-cols-5 gap-2"></div>
 
           <!-- Status Harian -->
           <div id="cDailyStatusBox" class="p-3 rounded-2xl text-xs font-bold"></div>
 
-          <!-- Tombol +1 Stempel -->
+          <!-- Aksi Utama: +1 Stempel -->
           <button id="btnAddStamp" type="button" onclick="handleAddStamp()"
-            class="w-full py-3.5 rounded-2xl bg-emerald-800 hover:bg-emerald-900 disabled:bg-stone-300 disabled:text-stone-500 text-white text-sm font-extrabold transition">
-            + Beri 1 Stempel (1 Transaksi / Hari)
+            class="w-full py-3.5 rounded-2xl bg-emerald-800 hover:bg-emerald-900 disabled:bg-stone-300 disabled:text-stone-500 text-white text-sm font-extrabold transition shadow-sm">
+            + Beri 1 Stempel Hari Ini
           </button>
 
           <!-- Kontrol Klaim Reward -->
-          <div class="space-y-2.5 pt-2 border-t border-[#EFE7DC]">
-            <p class="text-xs font-bold text-[#5C493D]">Kontrol Klaim Reward</p>
+          <div class="space-y-2.5 pt-2 border-t border-[#EFE6DA]">
+            <p class="text-xs font-bold text-[#432A1D]">Klaim Reward</p>
 
-            <div class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-[#F7F3EE] text-xs">
+            <div class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-[#F6F1EA] text-xs">
               <div>
-                <p class="font-bold text-[#2C211B]">Reward Stempel ke-3</p>
-                <p id="cLabelR3" class="text-[#7A6659]">-</p>
+                <p class="font-bold text-[#261710]">Reward Stempel ke-3</p>
+                <p id="cLabelR3" class="text-[#7D6656]">-</p>
                 <p id="cStatusR3" class="font-bold mt-0.5">-</p>
               </div>
               <button id="btnClaimR3" type="button" onclick="openClaimModal(3)"
-                class="px-3.5 py-2 rounded-xl bg-[#3B261B] hover:bg-[#291911] disabled:bg-stone-300 disabled:text-stone-500 text-white font-bold shrink-0">
+                class="px-3.5 py-2 rounded-xl bg-[#2B1A12] hover:bg-[#1B0F09] disabled:bg-stone-300 disabled:text-stone-500 text-white font-bold shrink-0">
                 Klaim
               </button>
             </div>
 
-            <div class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-[#F7F3EE] text-xs">
+            <div class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-[#F6F1EA] text-xs">
               <div>
-                <p class="font-bold text-[#2C211B]">Reward Stempel ke-5</p>
-                <p id="cLabelR5" class="text-[#7A6659]">-</p>
+                <p class="font-bold text-[#261710]">Reward Stempel ke-5</p>
+                <p id="cLabelR5" class="text-[#7D6656]">-</p>
                 <p id="cStatusR5" class="font-bold mt-0.5">-</p>
               </div>
               <button id="btnClaimR5" type="button" onclick="openClaimModal(5)"
-                class="px-3.5 py-2 rounded-xl bg-[#3B261B] hover:bg-[#291911] disabled:bg-stone-300 disabled:text-stone-500 text-white font-bold shrink-0">
+                class="px-3.5 py-2 rounded-xl bg-[#2B1A12] hover:bg-[#1B0F09] disabled:bg-stone-300 disabled:text-stone-500 text-white font-bold shrink-0">
                 Klaim
               </button>
             </div>
@@ -337,30 +618,30 @@
           </div>
         </div>
 
-        <!-- Form Daftarkan Pelanggan Baru oleh Kasir -->
-        <div class="glass-card rounded-3xl p-5 space-y-3.5">
+        <!-- Registrasi Cepat Jika Pelanggan Belum Terdaftar -->
+        <div class="surface-card rounded-3xl p-5 space-y-3.5">
           <div>
-            <h3 class="font-extrabold text-base text-[#2C211B]">Daftarkan Member Baru (Di Kasir)</h3>
-            <p class="text-xs text-[#7A6659]">Jika pelanggan belum terdaftar saat transaksi, kasir bisa langsung mendaftarkannya.</p>
+            <h3 class="font-extrabold text-sm text-[#261710]">Pelanggan Belum Terdaftar?</h3>
+            <p class="text-xs text-[#7D6656]">Daftarkan cepat di kasir dan langsung beri stempel pertama.</p>
           </div>
 
           <form onsubmit="handleRegister(event, true)" class="space-y-3">
             <input id="cRegName" type="text" required placeholder="Nama Panggilan Pelanggan"
-              class="w-full px-4 py-2.5 rounded-2xl bg-[#F7F3EE] border border-[#DFD2C3] text-sm focus:outline-none focus:ring-2 focus:ring-[#3B261B]" />
+              class="w-full px-4 py-2.5 rounded-2xl bg-[#F6F1EA] border border-[#DECFC0] text-sm focus:outline-none focus:ring-2 focus:ring-[#2B1A12]" />
             <input id="cRegWa" type="tel" required placeholder="Nomor WhatsApp (misal: 0812...)"
-              class="w-full px-4 py-2.5 rounded-2xl bg-[#F7F3EE] border border-[#DFD2C3] text-sm focus:outline-none focus:ring-2 focus:ring-[#3B261B]" />
+              class="w-full px-4 py-2.5 rounded-2xl bg-[#F6F1EA] border border-[#DECFC0] text-sm focus:outline-none focus:ring-2 focus:ring-[#2B1A12]" />
             <select id="cRegDomisili"
-              class="w-full px-4 py-2.5 rounded-2xl bg-[#F7F3EE] border border-[#DFD2C3] text-sm focus:outline-none focus:ring-2 focus:ring-[#3B261B]">
+              class="w-full px-4 py-2.5 rounded-2xl bg-[#F6F1EA] border border-[#DECFC0] text-sm focus:outline-none focus:ring-2 focus:ring-[#2B1A12]">
               <option value="Warga Perumahan">Warga Perumahan</option>
               <option value="Umum">Umum</option>
             </select>
-            <label class="flex items-center gap-2 text-xs font-semibold text-[#5C493D] pt-1">
-              <input id="cRegInitialStamp" type="checkbox" checked class="rounded accent-[#3B261B]" />
-              <span>Langsung beri +1 stempel untuk transaksi hari ini</span>
+            <label class="flex items-center gap-2 text-xs font-semibold text-[#432A1D] pt-1">
+              <input id="cRegInitialStamp" type="checkbox" checked class="rounded accent-[#2B1A12]" />
+              <span>Langsung beri +1 stempel hari ini</span>
             </label>
             <button type="submit" id="btnCashierRegister"
-              class="w-full py-3 rounded-2xl bg-[#3B261B] hover:bg-[#291911] text-[#FFFDF9] text-sm font-bold transition">
-              Simpan Member Baru
+              class="w-full py-3 rounded-2xl bg-[#2B1A12] hover:bg-[#1B0F09] text-[#FFFDF9] text-sm font-bold transition">
+              Simpan &amp; Proses Stempel
             </button>
           </form>
         </div>
@@ -371,14 +652,17 @@
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbxTYffqR36fW-53nXbxtiUKf5s32IE-57hunSaUZlyJp1GI-tyAnje4uaeqAGMSGw4h/exec';
+    const STORAGE_KEY_MEMBER = 'sore_cafe_saved_member_v1';
 
     let verifiedCashierPin = '';
     let activeCashierMember = null;
+    let activeCustomerMember = null;
     let pendingClaimTier = null;
-    let claimedProductsByTier = { 3: '', 5: '', 10: '' };
+    let celebrationTimer = null;
+    let isCelebrationHeld = false;
     let currentRewards = {
-      r3: '1 Produk Pilihan Cafe',
-      r5: '1 Produk Pilihan Cafe',
+      r3: '1 Es Kopi Susu Sore',
+      r5: '1 Croissant / Snack Pilihan',
       r10: '2 Produk Bebas Pilih'
     };
 
@@ -388,8 +672,8 @@
       const msg = document.getElementById('toastMessage');
 
       msg.textContent = message;
-      inner.className = 'px-4 py-3 rounded-2xl shadow-lg text-sm font-semibold text-white flex items-center justify-between gap-3 ' +
-        (type === 'error' ? 'bg-rose-700' : 'bg-[#2C211B]');
+      inner.className = 'px-4 py-3 rounded-2xl shadow-xl text-sm font-semibold text-white flex items-center justify-between gap-3 ' +
+        (type === 'error' ? 'bg-rose-700' : 'bg-[#261710]');
       box.classList.remove('hidden');
 
       clearTimeout(window.toastTimer);
@@ -398,6 +682,107 @@
 
     function hideToast() {
       document.getElementById('toastBox').classList.add('hidden');
+    }
+
+    /* Animasi Stamp Celebration untuk Kasir & IG Story */
+    function launchConfettiBurst() {
+      const container = document.getElementById('confettiContainer');
+      container.innerHTML = '';
+      const colors = ['#F3C68F', '#FFE4C4', '#D49A6A', '#FDE68A', '#34D399'];
+
+      for (let i = 0; i < 26; i++) {
+        const dot = document.createElement('span');
+        dot.className = 'confetti-piece';
+        const size = 6 + (i % 5);
+        dot.style.width = size + 'px';
+        dot.style.height = size + 'px';
+        dot.style.left = ((i * 3.85) % 96) + '%';
+        dot.style.backgroundColor = colors[i % colors.length];
+        dot.style.animationDelay = ((i % 7) * 0.08) + 's';
+        dot.style.animationDuration = (1.4 + (i % 4) * 0.25) + 's';
+        container.appendChild(dot);
+      }
+    }
+
+    function openStampCelebration(member) {
+      if (!member) return;
+      const overlay = document.getElementById('stampCelebrationOverlay');
+      const badge = document.getElementById('rubberStampBadge');
+      const s = Number(member.stempel) || 1;
+
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('id-ID', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric'
+      }).toUpperCase();
+
+      document.getElementById('celebDateLabel').textContent = dateStr;
+      document.getElementById('celebStampNumber').textContent = `STAMP #${s}`;
+      document.getElementById('celebMemberName').textContent = member.nama || 'Member Sore';
+      document.getElementById('celebProgressText').textContent = `${s} / 10 Stempel`;
+
+      let hint = '';
+      if (s === 3) {
+        hint = `🎉 Selamat! Reward ke-3 (${currentRewards.r3}) sudah SIAP DIKLAIM!`;
+      } else if (s === 5) {
+        hint = `🎉 Selamat! Reward ke-5 (${currentRewards.r5}) sudah SIAP DIKLAIM!`;
+      } else if (s === 10) {
+        hint = `🏆 FULL 10/10! Grand Reward (${currentRewards.r10}) sudah SIAP DIKLAIM!`;
+      } else if (s < 3) {
+        hint = `${3 - s} stempel lagi menuju gratis ${currentRewards.r3}!`;
+      } else if (s < 5) {
+        hint = `${5 - s} stempel lagi menuju gratis ${currentRewards.r5}!`;
+      } else {
+        hint = `${10 - s} stempel lagi menuju Grand Reward (${currentRewards.r10})!`;
+      }
+      document.getElementById('celebMilestoneHint').textContent = hint;
+
+      isCelebrationHeld = false;
+      const holdBtn = document.getElementById('btnHoldCelebration');
+      holdBtn.textContent = 'Tahan Layar (Story)';
+      holdBtn.className = 'flex-1 py-2.5 rounded-2xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold transition';
+      document.getElementById('celebAutoCloseText').textContent = 'Menutup otomatis dalam beberapa detik • Siap direkam untuk IG Story';
+
+      overlay.classList.remove('hidden');
+      overlay.classList.add('flex');
+
+      badge.classList.remove('animate-rubber-slam');
+      void badge.offsetWidth;
+      badge.classList.add('animate-rubber-slam');
+
+      launchConfettiBurst();
+
+      clearTimeout(celebrationTimer);
+      celebrationTimer = setTimeout(() => {
+        if (!isCelebrationHeld) closeStampCelebration();
+      }, 4200);
+    }
+
+    function toggleHoldCelebration() {
+      isCelebrationHeld = !isCelebrationHeld;
+      const holdBtn = document.getElementById('btnHoldCelebration');
+      const statusTxt = document.getElementById('celebAutoCloseText');
+
+      if (isCelebrationHeld) {
+        clearTimeout(celebrationTimer);
+        holdBtn.textContent = 'Layar Ditahan ✓';
+        holdBtn.className = 'flex-1 py-2.5 rounded-2xl bg-emerald-600 text-white text-xs font-extrabold transition';
+        statusTxt.textContent = 'Layar ditahan untuk foto / video story. Klik Selesai jika sudah.';
+      } else {
+        holdBtn.textContent = 'Tahan Layar (Story)';
+        holdBtn.className = 'flex-1 py-2.5 rounded-2xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold transition';
+        statusTxt.textContent = 'Menutup otomatis...';
+        celebrationTimer = setTimeout(closeStampCelebration, 2000);
+      }
+    }
+
+    function closeStampCelebration() {
+      clearTimeout(celebrationTimer);
+      isCelebrationHeld = false;
+      const overlay = document.getElementById('stampCelebrationOverlay');
+      overlay.classList.add('hidden');
+      overlay.classList.remove('flex');
     }
 
     function switchMode(mode) {
@@ -409,13 +794,13 @@
       if (mode === 'customer') {
         custSec.classList.remove('hidden');
         cashSec.classList.add('hidden');
-        btnCust.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition bg-[#3B261B] text-[#FFFDF9]';
-        btnCash.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition text-[#5C493D] hover:text-[#2C211B]';
+        btnCust.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold transition bg-[#2B1A12] text-[#FFFDF9]';
+        btnCash.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold transition text-[#5E493B] hover:text-[#261710]';
       } else {
         custSec.classList.add('hidden');
         cashSec.classList.remove('hidden');
-        btnCash.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition bg-[#3B261B] text-[#FFFDF9]';
-        btnCust.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition text-[#5C493D] hover:text-[#2C211B]';
+        btnCash.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold transition bg-[#2B1A12] text-[#FFFDF9]';
+        btnCust.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold transition text-[#5E493B] hover:text-[#261710]';
       }
     }
 
@@ -428,49 +813,170 @@
       if (sub === 'check') {
         checkPanel.classList.remove('hidden');
         regPanel.classList.add('hidden');
-        btnCheck.className = 'py-2 rounded-xl text-xs font-bold bg-[#FFFDF9] text-[#2C211B] shadow-sm transition';
-        btnReg.className = 'py-2 rounded-xl text-xs font-bold text-[#6E5A4D] hover:text-[#2C211B] transition';
+        btnCheck.className = 'py-2.5 rounded-xl text-xs font-bold bg-[#FFFDF9] text-[#261710] shadow-sm transition';
+        btnReg.className = 'py-2.5 rounded-xl text-xs font-bold text-[#6E5849] hover:text-[#261710] transition';
       } else {
         checkPanel.classList.add('hidden');
         regPanel.classList.remove('hidden');
-        btnReg.className = 'py-2 rounded-xl text-xs font-bold bg-[#FFFDF9] text-[#2C211B] shadow-sm transition';
-        btnCheck.className = 'py-2 rounded-xl text-xs font-bold text-[#6E5A4D] hover:text-[#2C211B] transition';
+        btnReg.className = 'py-2.5 rounded-xl text-xs font-bold bg-[#FFFDF9] text-[#261710] shadow-sm transition';
+        btnCheck.className = 'py-2.5 rounded-xl text-xs font-bold text-[#6E5849] hover:text-[#261710] transition';
       }
     }
 
+    /* Penyimpanan Kartu di Perangkat Pelanggan */
+    function readSavedCustomer() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_MEMBER);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function writeSavedCustomer(member) {
+      if (!member || !member.wa) return;
+      try {
+        localStorage.setItem(STORAGE_KEY_MEMBER, JSON.stringify({
+          wa: member.wa,
+          nama: member.nama || ''
+        }));
+        refreshSavedBanner();
+      } catch (e) {}
+    }
+
+    function forgetSavedCustomer() {
+      try {
+        localStorage.removeItem(STORAGE_KEY_MEMBER);
+      } catch (e) {}
+      refreshSavedBanner();
+      showToast('Nomor tersimpan di perangkat dihapus.');
+    }
+
+    function refreshSavedBanner() {
+      const saved = readSavedCustomer();
+      const banner = document.getElementById('savedWaBanner');
+      if (saved && saved.wa) {
+        document.getElementById('savedWaLabel').textContent = `${saved.nama || 'Member'} • +${saved.wa}`;
+        banner.classList.remove('hidden');
+      } else {
+        banner.classList.add('hidden');
+      }
+    }
+
+    function saveCurrentCustomerToDevice() {
+      if (!activeCustomerMember) return;
+      writeSavedCustomer(activeCustomerMember);
+      showToast('Kartu loyalty disimpan di perangkat ini!');
+    }
+
+    async function openSavedCustomerCard() {
+      const saved = readSavedCustomer();
+      if (!saved || !saved.wa) return;
+      switchCustomerSubTab('check');
+      document.getElementById('customerWaInput').value = saved.wa;
+      await fetchAndRenderCustomer(saved.wa, true);
+    }
+
     function getRewardBadgeStyle(status) {
-      if (status === 'Siap Klaim') return 'bg-emerald-100 text-emerald-800';
-      if (status && status.startsWith('Sudah Diklaim')) return 'bg-stone-200 text-stone-600';
-      return 'bg-[#EFE7DC] text-[#6E5A4D]';
+      if (status === 'Siap Klaim') return 'bg-emerald-100 text-emerald-800 badge-glow';
+      if (status && status.startsWith('Sudah Diklaim')) return 'bg-stone-200 text-stone-700';
+      return 'bg-[#EFE6DA] text-[#6E5849]';
+    }
+
+    /* Stempel "sorè / CAFE & SPACE" (Tanpa Biji Kopi) */
+    function buildStampLogoMarkup(filled, index, isMilestone) {
+      const topTag = index === 3 ? 'R3' : (index === 5 ? 'R5' : (index === 10 ? 'R10' : `#${index}`));
+      if (filled) {
+        return `
+          <span class="text-[9px] font-extrabold tracking-wider uppercase opacity-75">${topTag}</span>
+          <span class="font-logo text-base font-extrabold leading-none mt-0.5">sorè</span>
+          <span class="text-[7.5px] font-bold uppercase tracking-[0.14em] opacity-85 mt-0.5">CAFE &amp; SPACE</span>
+        `;
+      }
+      return `
+        <span class="text-[9px] font-bold tracking-wider uppercase opacity-70">${topTag}</span>
+        <span class="font-logo text-sm font-bold leading-none opacity-45 mt-0.5">sorè</span>
+        <span class="text-[7px] font-semibold uppercase tracking-[0.12em] opacity-40 mt-0.5">${isMilestone ? 'HADIAH' : 'KOSONG'}</span>
+      `;
     }
 
     function renderStampGrid(count) {
       const grid = document.getElementById('stampGrid');
       grid.innerHTML = '';
+      const numericCount = Number(count) || 0;
+
       for (let i = 1; i <= 10; i++) {
-        const filled = i <= count;
+        const filled = i <= numericCount;
         const isMilestone = i === 3 || i === 5 || i === 10;
         const tile = document.createElement('div');
         tile.className = [
-          'h-12 rounded-2xl flex flex-col items-center justify-center text-xs font-extrabold border transition',
+          'h-16 rounded-2xl flex flex-col items-center justify-center px-1.5 text-center border transition select-none',
           filled
-            ? 'bg-[#3B261B] text-[#FFFDF9] border-[#3B261B] shadow-sm'
-            : (isMilestone ? 'bg-amber-50/70 text-amber-900 border-amber-300 border-dashed' : 'bg-[#F7F3EE] text-[#8C7769] border-[#DFD2C3]')
+            ? 'bg-[#2B1A12] text-[#FFF8EE] border-[#2B1A12] shadow-sm stamp-stamped'
+            : (isMilestone
+                ? 'bg-amber-50/70 text-amber-900 border-amber-300 border-dashed'
+                : 'bg-[#F6F1EA] text-[#8C7565] border-[#DECFC0]')
         ].join(' ');
-        tile.innerHTML = `<span>${filled ? '✓' : i}</span>${isMilestone ? `<span class="text-[9px] font-bold opacity-80">R${i}</span>` : ''}`;
+        if (filled) {
+          tile.style.animationDelay = `${Math.min(i * 45, 350)}ms`;
+        }
+        tile.innerHTML = buildStampLogoMarkup(filled, i, isMilestone);
         grid.appendChild(tile);
       }
     }
 
+    function renderCashierStampPreview(count) {
+      const grid = document.getElementById('cashierStampPreview');
+      grid.innerHTML = '';
+      const numericCount = Number(count) || 0;
+      for (let i = 1; i <= 10; i++) {
+        const filled = i <= numericCount;
+        const box = document.createElement('div');
+        box.className = filled
+          ? 'h-11 rounded-xl bg-[#2B1A12] text-[#FFF8EE] flex flex-col items-center justify-center leading-none stamp-stamped'
+          : 'h-11 rounded-xl bg-[#F6F1EA] border border-[#DECFC0] text-[#8C7565] flex flex-col items-center justify-center leading-none';
+        box.innerHTML = filled
+          ? `<span class="font-logo text-xs font-extrabold">sorè</span><span class="text-[6.5px] tracking-widest opacity-80 mt-0.5">CAFE &amp; SPACE</span>`
+          : `<span class="text-[11px] font-bold">${i}</span>`;
+        grid.appendChild(box);
+      }
+    }
+
+    function updateMilestoneSummary(member) {
+      const s = Number(member.stempel) || 0;
+      const pct = Math.min(100, Math.max(0, (s / 10) * 100));
+      document.getElementById('cardProgressBar').style.width = pct + '%';
+
+      let helperText = 'Kumpulkan stempel setiap kunjungan untuk buka reward.';
+      if (s < 3) {
+        helperText = `Kurang ${3 - s} stempel lagi menuju Reward Stempel ke-3.`;
+      } else if (s < 5) {
+        helperText = `Kurang ${5 - s} stempel lagi menuju Reward Stempel ke-5.`;
+      } else if (s < 10) {
+        helperText = `Kurang ${10 - s} stempel lagi menuju Grand Reward ke-10.`;
+      } else {
+        helperText = 'Siklus penuh 10/10! Siap klaim Grand Reward.';
+      }
+      document.getElementById('cardNextMilestoneText').textContent = helperText;
+    }
+
     function renderCustomerCard(member, rewards) {
       if (rewards) currentRewards = rewards;
-      document.getElementById('memberCardDisplay').classList.remove('hidden');
+      activeCustomerMember = member;
+
+      const cardEl = document.getElementById('memberCardDisplay');
+      cardEl.classList.remove('hidden');
+      cardEl.classList.remove('animate-card-enter');
+      void cardEl.offsetWidth;
+      cardEl.classList.add('animate-card-enter');
+
       document.getElementById('cardName').textContent = member.nama;
       document.getElementById('cardWa').textContent = '+' + member.wa;
       document.getElementById('cardDomisili').textContent = member.domisili || 'Member';
       document.getElementById('cardCycles').textContent = (member.total_siklus || 0) + 'x';
       document.getElementById('cardStampCounter').textContent = `${member.stempel} / 10 Stempel`;
 
+      updateMilestoneSummary(member);
       renderStampGrid(Number(member.stempel) || 0);
 
       document.getElementById('labelReward3').textContent = currentRewards.r3;
@@ -490,9 +996,7 @@
       b10.className = 'px-2.5 py-1 rounded-full font-bold text-[11px] shrink-0 ' + getRewardBadgeStyle(member.reward_10);
     }
 
-    async function handleCustomerCheck(e) {
-      e.preventDefault();
-      const wa = document.getElementById('customerWaInput').value.trim();
+    async function fetchAndRenderCustomer(wa, autoSave = false) {
       const btn = document.getElementById('btnCheckWa');
       btn.disabled = true;
       btn.textContent = '...';
@@ -506,16 +1010,25 @@
         }
         if (!data.found) {
           document.getElementById('memberCardDisplay').classList.add('hidden');
-          showToast('Nomor WA belum terdaftar. Silakan daftar member baru dulu.', 'error');
+          showToast('Nomor WA belum terdaftar. Silakan isi data diri di tab sebelahnya.', 'error');
           return;
         }
         renderCustomerCard(data.member, data.rewards);
+        if (autoSave) {
+          writeSavedCustomer(data.member);
+        }
       } catch (err) {
         showToast('Terjadi kesalahan koneksi ke server.', 'error');
       } finally {
         btn.disabled = false;
-        btn.textContent = 'Cek';
+        btn.textContent = 'Lihat Kartu';
       }
+    }
+
+    async function handleCustomerCheck(e) {
+      e.preventDefault();
+      const wa = document.getElementById('customerWaInput').value.trim();
+      await fetchAndRenderCustomer(wa, true);
     }
 
     async function handleRegister(e, fromCashier) {
@@ -549,10 +1062,13 @@
         e.target.reset();
 
         if (fromCashier) {
-          claimedProductsByTier = { 3: '', 5: '', 10: '' };
           activeCashierMember = data.member;
           renderCashierMemberPanel(data.member);
+          if (initialStamp) {
+            openStampCelebration(data.member);
+          }
         } else {
+          writeSavedCustomer(data.member);
           switchCustomerSubTab('check');
           document.getElementById('customerWaInput').value = wa;
           renderCustomerCard(data.member, currentRewards);
@@ -587,7 +1103,8 @@
           if (cfgData.status === 'success' && cfgData.rewards) {
             currentRewards = cfgData.rewards;
           }
-          showToast('PIN Kasir terverifikasi.');
+          showToast('PIN Kasir terverifikasi. Siap input stempel.');
+          setTimeout(() => document.getElementById('cashierSearchWa').focus(), 80);
         } else {
           showToast(data.message || 'PIN Kasir salah.', 'error');
         }
@@ -601,8 +1118,8 @@
     function handleCashierLogout() {
       verifiedCashierPin = '';
       activeCashierMember = null;
-      claimedProductsByTier = { 3: '', 5: '', 10: '' };
       closeClaimModal();
+      closeStampCelebration();
       document.getElementById('cashierWorkspace').classList.add('hidden');
       document.getElementById('cashierMemberPanel').classList.add('hidden');
       document.getElementById('cashierLoginBox').classList.remove('hidden');
@@ -628,9 +1145,6 @@
           return;
         }
         if (data.rewards) currentRewards = data.rewards;
-        if (!activeCashierMember || activeCashierMember.wa !== data.member.wa) {
-          claimedProductsByTier = { 3: '', 5: '', 10: '' };
-        }
         activeCashierMember = data.member;
         renderCashierMemberPanel(data.member);
       } catch (err) {
@@ -640,14 +1154,6 @@
       }
     }
 
-    function formatRewardLabel(tier, defaultLabel) {
-      const customProduct = claimedProductsByTier[tier];
-      if (customProduct) {
-        return `${defaultLabel} — Diklaim: ${customProduct}`;
-      }
-      return defaultLabel;
-    }
-
     function renderCashierMemberPanel(m) {
       document.getElementById('cashierMemberPanel').classList.remove('hidden');
       document.getElementById('cMemberName').textContent = m.nama;
@@ -655,6 +1161,8 @@
       document.getElementById('cMemberDomisili').textContent = m.domisili || 'Member';
       document.getElementById('cMemberStamp').textContent = `${m.stempel}/10`;
       document.getElementById('cMemberCycles').textContent = m.total_siklus || 0;
+
+      renderCashierStampPreview(Number(m.stempel) || 0);
 
       const dailyBox = document.getElementById('cDailyStatusBox');
       const btnAdd = document.getElementById('btnAddStamp');
@@ -673,9 +1181,9 @@
         btnAdd.disabled = false;
       }
 
-      document.getElementById('cLabelR3').textContent = formatRewardLabel(3, currentRewards.r3);
-      document.getElementById('cLabelR5').textContent = formatRewardLabel(5, currentRewards.r5);
-      document.getElementById('cLabelR10').textContent = formatRewardLabel(10, currentRewards.r10);
+      document.getElementById('cLabelR3').textContent = currentRewards.r3;
+      document.getElementById('cLabelR5').textContent = currentRewards.r5;
+      document.getElementById('cLabelR10').textContent = currentRewards.r10;
 
       document.getElementById('cStatusR3').textContent = 'Status: ' + (m.reward_3 || 'Belum');
       document.getElementById('cStatusR5').textContent = 'Status: ' + (m.reward_5 || 'Belum');
@@ -708,7 +1216,7 @@
         }
         activeCashierMember = { ...activeCashierMember, ...data.member };
         renderCashierMemberPanel(activeCashierMember);
-        showToast(data.message || '+1 Stempel ditambahkan!');
+        openStampCelebration(activeCashierMember);
       } catch (err) {
         showToast('Gagal menghubungi server.', 'error');
         btn.disabled = false;
@@ -782,7 +1290,6 @@
           showToast(data.message || 'Gagal memproses klaim.', 'error');
           return;
         }
-        claimedProductsByTier[tierToClaim] = produkDipilih;
         activeCashierMember = { ...activeCashierMember, ...data.member };
         renderCashierMemberPanel(activeCashierMember);
         closeClaimModal();
@@ -794,6 +1301,8 @@
         btn.textContent = 'Konfirmasi Klaim';
       }
     }
+
+    refreshSavedBanner();
   </script>
 </body>
 </html>
