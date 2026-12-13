@@ -252,7 +252,7 @@
           <span id="celebProgressText" class="text-amber-300">1 / 10</span>
         </div>
         <p id="celebMilestoneHint" class="text-xs text-[#E8D4C0] pt-1">
-          2 stempel lagi menuju gratis 1 Es Kopi Susu Sore!
+          2 stempel lagi menuju Reward Stempel ke-3!
         </p>
       </div>
 
@@ -290,14 +290,13 @@
 
       <div class="p-3 rounded-2xl bg-[#F6F1EA] border border-[#E6DBD0] text-xs space-y-1">
         <p><span class="text-[#7D6656]">Pelanggan:</span> <strong id="claimMemberInfo">-</strong></p>
-        <p><span class="text-[#7D6656]">Ketentuan Reward:</span> <strong id="claimDefaultReward">-</strong></p>
       </div>
 
       <form onsubmit="submitConfirmedClaim(event)" class="space-y-3">
         <div>
           <label class="block text-xs font-bold text-[#432A1D] mb-1">Produk yang Diklaim</label>
           <input id="claimProductInput" type="text" required autocomplete="off"
-            placeholder="Ketik nama produk, misal: Americano"
+            placeholder="Ketik nama produk yang dipilih pelanggan"
             class="w-full px-4 py-2.5 rounded-2xl bg-[#F6F1EA] border border-[#DECFC0] text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#2B1A12]" />
         </div>
 
@@ -477,31 +476,22 @@
 
           <div id="stampGrid" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5"></div>
 
-          <!-- Daftar Milestone Reward -->
+          <!-- Daftar Milestone Reward (Hanya Status Klaim Aktual) -->
           <div class="space-y-2 pt-2 border-t border-[#EFE6DA]">
             <p class="text-xs font-bold text-[#432A1D]">Status Reward</p>
 
             <div class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-[#F6F1EA] border border-[#E6DBD0] text-xs">
-              <div class="min-w-0">
-                <span class="font-extrabold text-[#261710]">Stempel ke-3:</span>
-                <span id="labelReward3" class="text-[#5E493B]">-</span>
-              </div>
+              <span class="font-extrabold text-[#261710]">Stempel ke-3</span>
               <span id="badgeReward3" class="px-2.5 py-1 rounded-full font-bold text-[11px] shrink-0">Belum</span>
             </div>
 
             <div class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-[#F6F1EA] border border-[#E6DBD0] text-xs">
-              <div class="min-w-0">
-                <span class="font-extrabold text-[#261710]">Stempel ke-5:</span>
-                <span id="labelReward5" class="text-[#5E493B]">-</span>
-              </div>
+              <span class="font-extrabold text-[#261710]">Stempel ke-5</span>
               <span id="badgeReward5" class="px-2.5 py-1 rounded-full font-bold text-[11px] shrink-0">Belum</span>
             </div>
 
             <div class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-amber-50/90 border border-amber-200 text-xs">
-              <div class="min-w-0">
-                <span class="font-extrabold text-amber-950">Stempel ke-10:</span>
-                <span id="labelReward10" class="text-amber-900">-</span>
-              </div>
+              <span class="font-extrabold text-amber-950">Stempel ke-10</span>
               <span id="badgeReward10" class="px-2.5 py-1 rounded-full font-bold text-[11px] shrink-0">Belum</span>
             </div>
           </div>
@@ -576,15 +566,14 @@
             + Beri 1 Stempel Hari Ini
           </button>
 
-          <!-- Kontrol Klaim Reward -->
+          <!-- Kontrol Klaim Reward (Hanya Status Klaim Aktual) -->
           <div class="space-y-2.5 pt-2 border-t border-[#EFE6DA]">
             <p class="text-xs font-bold text-[#432A1D]">Klaim Reward</p>
 
             <div class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-[#F6F1EA] text-xs">
               <div>
                 <p class="font-bold text-[#261710]">Reward Stempel ke-3</p>
-                <p id="cLabelR3" class="text-[#7D6656]">-</p>
-                <p id="cStatusR3" class="font-bold mt-0.5">-</p>
+                <p id="cStatusR3" class="font-bold text-[#5E493B] mt-0.5">-</p>
               </div>
               <button id="btnClaimR3" type="button" onclick="openClaimModal(3)"
                 class="px-3.5 py-2 rounded-xl bg-[#2B1A12] hover:bg-[#1B0F09] disabled:bg-stone-300 disabled:text-stone-500 text-white font-bold shrink-0">
@@ -595,8 +584,7 @@
             <div class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-[#F6F1EA] text-xs">
               <div>
                 <p class="font-bold text-[#261710]">Reward Stempel ke-5</p>
-                <p id="cLabelR5" class="text-[#7D6656]">-</p>
-                <p id="cStatusR5" class="font-bold mt-0.5">-</p>
+                <p id="cStatusR5" class="font-bold text-[#5E493B] mt-0.5">-</p>
               </div>
               <button id="btnClaimR5" type="button" onclick="openClaimModal(5)"
                 class="px-3.5 py-2 rounded-xl bg-[#2B1A12] hover:bg-[#1B0F09] disabled:bg-stone-300 disabled:text-stone-500 text-white font-bold shrink-0">
@@ -607,8 +595,7 @@
             <div class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-amber-50 border border-amber-200 text-xs">
               <div>
                 <p class="font-bold text-amber-950">Grand Reward Stempel ke-10</p>
-                <p id="cLabelR10" class="text-amber-900">-</p>
-                <p id="cStatusR10" class="font-bold mt-0.5">-</p>
+                <p id="cStatusR10" class="font-bold text-amber-900 mt-0.5">-</p>
               </div>
               <button id="btnClaimR10" type="button" onclick="openClaimModal(10)"
                 class="px-3.5 py-2 rounded-xl bg-amber-700 hover:bg-amber-800 disabled:bg-stone-300 disabled:text-stone-500 text-white font-bold shrink-0">
@@ -660,11 +647,6 @@
     let pendingClaimTier = null;
     let celebrationTimer = null;
     let isCelebrationHeld = false;
-    let currentRewards = {
-      r3: '1 Es Kopi Susu Sore',
-      r5: '1 Croissant / Snack Pilihan',
-      r10: '2 Produk Bebas Pilih'
-    };
 
     function showToast(message, type = 'success') {
       const box = document.getElementById('toastBox');
@@ -724,17 +706,17 @@
 
       let hint = '';
       if (s === 3) {
-        hint = `🎉 Selamat! Reward ke-3 (${currentRewards.r3}) sudah SIAP DIKLAIM!`;
+        hint = '🎉 Selamat! Reward Stempel ke-3 sudah SIAP DIKLAIM!';
       } else if (s === 5) {
-        hint = `🎉 Selamat! Reward ke-5 (${currentRewards.r5}) sudah SIAP DIKLAIM!`;
+        hint = '🎉 Selamat! Reward Stempel ke-5 sudah SIAP DIKLAIM!';
       } else if (s === 10) {
-        hint = `🏆 FULL 10/10! Grand Reward (${currentRewards.r10}) sudah SIAP DIKLAIM!`;
+        hint = '🏆 FULL 10/10! Grand Reward Stempel ke-10 sudah SIAP DIKLAIM!';
       } else if (s < 3) {
-        hint = `${3 - s} stempel lagi menuju gratis ${currentRewards.r3}!`;
+        hint = `${3 - s} stempel lagi menuju Reward Stempel ke-3!`;
       } else if (s < 5) {
-        hint = `${5 - s} stempel lagi menuju gratis ${currentRewards.r5}!`;
+        hint = `${5 - s} stempel lagi menuju Reward Stempel ke-5!`;
       } else {
-        hint = `${10 - s} stempel lagi menuju Grand Reward (${currentRewards.r10})!`;
+        hint = `${10 - s} stempel lagi menuju Grand Reward Stempel ke-10!`;
       }
       document.getElementById('celebMilestoneHint').textContent = hint;
 
@@ -960,8 +942,7 @@
       document.getElementById('cardNextMilestoneText').textContent = helperText;
     }
 
-    function renderCustomerCard(member, rewards) {
-      if (rewards) currentRewards = rewards;
+    function renderCustomerCard(member) {
       activeCustomerMember = member;
 
       const cardEl = document.getElementById('memberCardDisplay');
@@ -978,10 +959,6 @@
 
       updateMilestoneSummary(member);
       renderStampGrid(Number(member.stempel) || 0);
-
-      document.getElementById('labelReward3').textContent = currentRewards.r3;
-      document.getElementById('labelReward5').textContent = currentRewards.r5;
-      document.getElementById('labelReward10').textContent = currentRewards.r10;
 
       const b3 = document.getElementById('badgeReward3');
       b3.textContent = member.reward_3;
@@ -1013,7 +990,7 @@
           showToast('Nomor WA belum terdaftar. Silakan isi data diri di tab sebelahnya.', 'error');
           return;
         }
-        renderCustomerCard(data.member, data.rewards);
+        renderCustomerCard(data.member);
         if (autoSave) {
           writeSavedCustomer(data.member);
         }
@@ -1071,7 +1048,7 @@
           writeSavedCustomer(data.member);
           switchCustomerSubTab('check');
           document.getElementById('customerWaInput').value = wa;
-          renderCustomerCard(data.member, currentRewards);
+          renderCustomerCard(data.member);
         }
       } catch (err) {
         showToast('Gagal mengirim data registrasi.', 'error');
@@ -1097,12 +1074,6 @@
           document.getElementById('cashierLoginBox').classList.add('hidden');
           document.getElementById('cashierWorkspace').classList.remove('hidden');
           document.getElementById('cashierPinInput').value = '';
-
-          const cfgRes = await fetch(`${API_URL}?action=get_config`);
-          const cfgData = await cfgRes.json();
-          if (cfgData.status === 'success' && cfgData.rewards) {
-            currentRewards = cfgData.rewards;
-          }
           showToast('PIN Kasir terverifikasi. Siap input stempel.');
           setTimeout(() => document.getElementById('cashierSearchWa').focus(), 80);
         } else {
@@ -1144,7 +1115,6 @@
           showToast('Nomor WA belum terdaftar. Silakan daftarkan di form bawah.', 'error');
           return;
         }
-        if (data.rewards) currentRewards = data.rewards;
         activeCashierMember = data.member;
         renderCashierMemberPanel(data.member);
       } catch (err) {
@@ -1180,10 +1150,6 @@
         dailyBox.textContent = 'Siap menerima +1 stempel untuk transaksi hari ini.';
         btnAdd.disabled = false;
       }
-
-      document.getElementById('cLabelR3').textContent = currentRewards.r3;
-      document.getElementById('cLabelR5').textContent = currentRewards.r5;
-      document.getElementById('cLabelR10').textContent = currentRewards.r10;
 
       document.getElementById('cStatusR3').textContent = 'Status: ' + (m.reward_3 || 'Belum');
       document.getElementById('cStatusR5').textContent = 'Status: ' + (m.reward_5 || 'Belum');
@@ -1227,12 +1193,10 @@
       if (!activeCashierMember) return;
       pendingClaimTier = tier;
 
-      const defaultReward = tier === 3 ? currentRewards.r3 : (tier === 5 ? currentRewards.r5 : currentRewards.r10);
       document.getElementById('claimModalTitle').textContent =
         tier === 10 ? 'Konfirmasi Grand Reward Stempel ke-10' : `Konfirmasi Reward Stempel ke-${tier}`;
       document.getElementById('claimMemberInfo').textContent =
         `${activeCashierMember.nama} (+${activeCashierMember.wa})`;
-      document.getElementById('claimDefaultReward').textContent = defaultReward;
 
       const input = document.getElementById('claimProductInput');
       input.value = '';
